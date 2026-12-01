@@ -40,14 +40,14 @@
     <!-- Header Hero Section -->
     <header class="max-w-5xl mx-auto text-center my-4 p-6 washi-card rounded-xl border-t-4 border-amber-700 relative">
         <div class="flex justify-between items-center mb-2 no-print">
-            <span class="text-amber-800 font-bold tracking-widest text-xs bg-amber-100 px-3 py-1 rounded-full">5大3小家族溫泉自駕6天5夜隨身手冊 (v70 D4 07:30發車微調版)</span>
+            <span class="text-amber-800 font-bold tracking-widest text-xs bg-amber-100 px-3 py-1 rounded-full">5大3小家族溫泉自駕6天5夜隨身手冊 (v71 雙和牛訂位全數確認同步版)</span>
             <button onclick="window.print()" class="text-xs bg-stone-700 hover:bg-stone-800 text-white font-medium px-3 py-1 rounded-lg transition-colors flex items-center gap-1">
                 🖨️ 列印全本手冊
             </button>
         </div>
         
         <h1 class="serif-title text-2xl md:text-4xl font-bold mt-2 text-stone-800 tracking-tight">熊本・別府冬日自駕終極整合手冊</h1>
-        <p class="text-stone-500 mt-2 font-mono text-xs">📅 行程週期：1/31 (週日) - 2/5 (週五) | 版本：v70_mobile</p>
+        <p class="text-stone-500 mt-2 font-mono text-xs">📅 行程週期：1/31 (週日) - 2/5 (週五) | 版本：v71_mobile (同步 V69 訂位確認)</p>
         
         <!-- 快速Memo -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 text-sm text-left">
@@ -108,6 +108,34 @@
                 </div>
             </section>
 
+            <!-- 🍽️ 重點餐廳訂位確認總覽 -->
+            <section class="washi-card p-5 rounded-xl border-l-4 border-emerald-600">
+                <h2 class="serif-title font-bold text-lg text-stone-800 border-b pb-2 mb-3 border-stone-300">🍽️ 重點餐廳訂位確認總覽</h2>
+                <div class="space-y-3 text-xs">
+                    <div class="bg-emerald-50/70 p-3 rounded-lg border border-emerald-200 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-emerald-900">✅ Day 3 (2/2 18:00) 已確認</span>
+                            <span class="text-[10px] bg-emerald-700 text-white px-2 py-0.5 rounded-full">8位合併訂位</span>
+                        </div>
+                        <p class="font-bold text-stone-800 text-sm">豐後牛牛排之店 Somuri 別府本店</p>
+                        <div class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded border border-emerald-200 mt-1">
+                            <span class="text-stone-600">預訂號碼：<strong class="font-mono text-red-700 text-sm">RFYXFJS37Q</strong></span>
+                            <button onclick="copyMapCode('RFYXFJS37Q')" class="text-[10px] bg-amber-700 hover:bg-amber-800 text-white px-2 py-0.5 rounded font-mono">📋 複製代號</button>
+                        </div>
+                        <p class="text-[11px] text-stone-600">※ 僅訂座位（現場單點付款），用餐時間 1.5 小時（18:00-19:30）。</p>
+                    </div>
+
+                    <div class="bg-red-50/70 p-3 rounded-lg border border-red-200 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-red-900">✅ Day 5 (2/4 18:30) 已確認</span>
+                            <span class="text-[10px] bg-red-700 text-white px-2 py-0.5 rounded-full">除夕大團圓圍爐</span>
+                        </div>
+                        <p class="font-bold text-stone-800 text-sm">和牛燒肉 LIEBE (AMU PLAZA 熊本店)</p>
+                        <p class="text-[11px] text-stone-600">※ 8 位（5大3小）已透過信用卡秘書完成訂位！</p>
+                    </div>
+                </div>
+            </section>
+
             <!-- 📡 即時即查連結專區 -->
             <section class="washi-card p-5 rounded-xl border-l-4 border-red-500">
                 <h2 class="serif-title font-bold text-lg text-stone-800 border-b pb-2 mb-3 border-stone-300">📡 旅途重要即時即查連結</h2>
@@ -152,7 +180,7 @@
                         <h4 class="font-bold text-amber-900 bg-amber-50 px-2 py-0.5 rounded mb-1.5">熊本市區大本營 (Day 2 & Day 6)</h4>
                         <label class="flex items-start gap-2 mb-2 text-stone-600">
                             <input type="checkbox" id="food-1" class="shop-item rounded text-amber-700 focus:ring-amber-500 mt-0.5"> 
-                            <span><a href="https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E4%BB%A3%E3%81%93%E3%82%83%E3%81%9計%E3%81%A8+%E6%A1%9C%E3%81%AE%E9%A6%AC%E5%A0%B4+%E5%9F%8E%E5%BD%A9%E8%8B%91" target="_blank" class="text-blue-600 font-medium underline hover:text-blue-800">海膽可樂餅</a> (櫻之馬場城彩苑)：外酥內軟爆漿海味！</span>
+                            <span><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%86%E3%81%AB%E3%82%B3%E3%83%AD%E3%83%83%E3%82%B1+%E6%A1%9C%E3%81%AE%E9%A6%AC%E5%A0%B4+%E5%9F%8E%E5%BD%A9%E8%8B%91" target="_blank" class="text-blue-600 font-medium underline hover:text-blue-800">海膽可樂餅</a> (櫻之馬場城彩苑)：外酥內軟爆漿海味！</span>
                         </label>
                         <label class="flex items-start gap-2 mb-2 text-stone-600">
                             <input type="checkbox" id="food-2" class="shop-item rounded text-amber-700 focus:ring-amber-500 mt-0.5"> 
@@ -211,7 +239,7 @@
                         <label class="flex items-start gap-2 mb-1"><input type="checkbox" id="pack-1" class="pack-item mt-0.5 rounded text-amber-700"> <span>護照正本 (確認效期6個月以上)</span></label>
                         <label class="flex items-start gap-2 mb-1"><input type="checkbox" id="pack-2" class="pack-item mt-0.5 rounded text-amber-700"> <span>台灣駕照正本 + 日本譯本正本 (雙駕駛必備)</span></label>
                         <label class="flex items-start gap-2 mb-1"><input type="checkbox" id="pack-3" class="pack-item mt-0.5 rounded text-amber-700"> <span>租車預約確認信、住宿憑證明細</span></label>
-                        <label class="flex items-start gap-2 mb-1"><input type="checkbox" id="pack-4" class="pack-item mt-0.5 rounded text-amber-700"> <span>現金日幣及信用卡 (結清過路費與老店餐飲)</span></label>
+                        <label class="flex items-start gap-2 mb-1"><input type="checkbox" id="pack-4" class="pack-item mt-0.5 rounded text-amber-700"> <span>現金日幣及信用卡 (含感應式信用卡搭熊本市電)</span></label>
                         <label class="flex items-start gap-2 mb-1"><input type="checkbox" id="pack-5" class="pack-item mt-0.5 rounded text-amber-700"> <span>Visit Japan Web 入境通關 QR Code 截圖</span></label>
                     </div>
                     <div>
@@ -659,13 +687,16 @@
                                 <h3 class="font-bold text-sm text-amber-950">【午餐特搜】品嚐在地第一名赤牛名店【山康 (やまやす)】</h3>
                                 <div class="flex flex-wrap gap-1 items-center">
                                     <button onclick="copyMapCode('256 347 056*53')" class="text-xs bg-amber-700 text-white px-2 py-0.5 rounded hover:bg-amber-800 font-mono">📋 MC: 256 347 056*53</button>
-                                    <a href="https://maps.app.goo.gl/rhjQGM4bjVrjcUKv6" target="_blank" rel="noopener noreferrer" class="text-xs bg-blue-600 text-white px-3 py-1 rounded-full hover:bg-blue-700 transition-colors inline-flex items-center gap-1 shadow-sm no-underline font-normal">🗺️ 山康 (Yamayasu) 地圖導航連結</a>
+                                    <a href="https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E5%BA%B7+%E3%82%84%E3%81%BE%E3%82%84%E3%81%99+%E9%98%BF%E8%98%87" target="_blank" rel="noopener noreferrer" class="text-xs bg-blue-600 text-white px-3 py-1 rounded-full hover:bg-blue-700 transition-colors inline-flex items-center gap-1 shadow-sm no-underline font-normal">🗺️ 山康赤牛丼 地圖導航</a>
                                 </div>
                             </div>
-                            <div class="bg-white p-2.5 rounded border border-amber-200">
+                            <div class="bg-white p-2.5 rounded border border-amber-200 space-y-1">
                                 <p class="text-stone-800 font-bold text-[11px]">🔥 卡位排隊攻略：</p>
-                                <p class="text-stone-700 mt-0.5 leading-relaxed">
+                                <p class="text-stone-700 leading-relaxed">
                                     11:00 開門前於 <strong>10:45 準時抵達登記卡位</strong>！11:00 一開門第一批入座，享用頂級「阿蘇赤牛蓋飯 (あか牛丼)」與赤牛排！
+                                </p>
+                                <p class="text-emerald-900 bg-emerald-50 p-2 rounded border border-emerald-200 leading-relaxed">
+                                    <strong>👶 點餐貼心提示：</strong>赤牛蓋飯表面炙燒約 3～5 分熟；若寶貝（彎彎、肉肉、妞妞）或長輩不習慣吃生食，可點現炸全熟的<strong>「南蠻炸雞 (チキン南蛮)」</strong>或溫烏龍麵／蕎麥麵！
                                 </p>
                             </div>
                         </div>
@@ -726,13 +757,20 @@
                         <!-- 5. 晚餐：そむり牛排 -->
                         <div class="relative bg-amber-50/90 p-3.5 rounded-lg border border-amber-300 text-xs shadow-sm" data-category="food">
                             <div class="absolute -left-[22px] top-4 bg-amber-800 w-3 h-3 rounded-full"></div>
-                            <span class="text-xs font-mono font-bold text-amber-900 bg-amber-200 px-1.5 py-0.5 rounded">18:00 晚餐【頂級豐後牛饗宴】</span>
-                            <div class="flex flex-wrap items-center justify-between gap-2 mt-1">
-                                <h3 class="font-bold text-sm text-amber-950">享用官方認證【ステーキ茶屋そむり】(別府本店)</h3>
+                            <span class="text-xs font-mono font-bold text-emerald-900 bg-emerald-200 px-2 py-0.5 rounded">✅ 18:00 晚餐【訂位已確認・頂級豐後牛饗宴】</span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5">
+                                <h3 class="font-bold text-sm text-amber-950">豐後牛牛排之店 Somuri 別府本店（豊後牛ステーキの店 そむり 別府本店）</h3>
                                 <div class="flex flex-wrap gap-1 items-center">
-                                    <button onclick="copyMapCode('46 375 864*37')" class="text-xs bg-amber-700 text-white px-2 py-0.5 rounded hover:bg-amber-800 font-mono">📋 車機 MC: 46 375 864*37</button>
+                                    <button onclick="copyMapCode('RFYXFJS37Q')" class="text-xs bg-red-700 text-white px-2 py-0.5 rounded hover:bg-red-800 font-mono font-bold">🎫 預訂號: RFYXFJS37Q</button>
+                                    <button onclick="copyMapCode('46 375 864*37')" class="text-xs bg-amber-700 text-white px-2 py-0.5 rounded hover:bg-amber-800 font-mono">📋 MC: 46 375 864*37</button>
                                     <a href="https://maps.app.goo.gl/snTqd5N9u7zsVuBf8" target="_blank" rel="noopener noreferrer" class="text-xs bg-blue-600 text-white px-3 py-1 rounded-full hover:bg-blue-700 transition-colors inline-flex items-center gap-1 shadow-sm no-underline font-normal">🗺️ そむり別府本店 地圖導航</a>
                                 </div>
+                            </div>
+                            <div class="bg-white p-2.5 rounded border border-emerald-200 mt-2 space-y-1 leading-relaxed text-stone-700">
+                                <p class="font-bold text-emerald-900">✅ 訂位已完成確認明細：</p>
+                                <p>・<strong>預訂號碼：</strong><span class="font-mono font-bold text-red-700">RFYXFJS37Q</span>（現場直接出示此組訂位代號報到即可）</p>
+                                <p>・<strong>時間與人數：</strong>2027/02/02 (週二) 18:00 JST ｜ <strong>8 位（含孩童 3 位）合併訂位</strong> ｜ 用餐時間 1 小時 30 分鐘（19:30 結束，剛好接上 19:45 入住小町莊）</p>
+                                <p>・<strong>方案與地址：</strong>僅預訂座位（當天現場彈性單點付款）｜ 大分県別府市北浜1-4-28 ｜ 電話：<span class="font-mono">0977-24-6830</span></p>
                             </div>
                             <div class="bg-white p-2.5 rounded border mt-2 space-y-1">
                                 <span class="font-bold text-stone-800 text-[11px]">🚗 指定周邊停車場：Kitahamadori Parking Lot</span>
@@ -741,10 +779,6 @@
                                     <a href="https://www.google.com/maps/search/?api=1&query=Kitahamadori+Parking+Lot+%E5%88%A5%E5%BA%9C" target="_blank" class="text-blue-600 text-[11px] underline">Kitahamadori Parking Lot 地圖導航</a>
                                 </div>
                             </div>
-                            <p class="text-stone-700 mt-2 leading-relaxed">
-                                <strong>💡 訂位策略：</strong>官網/訂位網站預約 18:00 時段，拆分開立 2 桌 (4人/桌 × 2桌)。提前 17:30 抵達停車，時間極度充裕免受塞車拉車壓力！<br>
-                                <strong>🥩 老饕亮點：</strong>大分頂級品牌「豊後牛」官方認證專賣店，厚切菲力與沙朗香氣噴發、肉汁極飽滿！
-                            </p>
                         </div>
 
                         <!-- 6. 吃飽抵達民宿 Check-in -->
@@ -763,6 +797,10 @@
                                     <strong>🔑 小町莊入住密碼 (PIN)：<span class="text-red-700 font-mono text-sm font-bold">23592700</span></strong><br>
                                     （此為無人自助式智能旅宿，請於現場平板電腦輸入此密碼辦理 Check-in，兩台車成員均可使用）。
                                 </p>
+                                <div class="bg-sky-50 p-2.5 rounded border border-sky-200 text-sky-950 leading-relaxed">
+                                    <strong>📝 事前登記＆入住指南：</strong>出發前 3～5 天透過 My Page 事前填寫 5 大 3 小護照與住客資料，當天現場操作僅需數分鐘即可快速領卡進房！<br>
+                                    👉 <a href="https://msisys.com/shukuhaku/check_in/5605677490" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">點此開啟小町莊線上入住指南連結</a>
+                                </div>
                                 <p><strong>🚗 自駕停車：</strong> 民宿敷地內自帶免費專屬停車場 (可停 3-4 台車)，2 台自駕車可直接一起免開銷停入，下大行李極方便。</p>
                                 <p><strong>🛒 機能便利店：</strong> <a href="https://www.google.com/maps/search/?api=1&query=Lawson+%E5%88%A5%E5%BA%9C%E5%8C%97%E4%B8%AD%E5%BA%97" target="_blank" class="text-blue-600 font-medium underline">Lawson 別府北中店地圖導航連結</a> (民宿大馬路正對面走路 2 分鐘)</p>
                             </div>
@@ -945,7 +983,7 @@
 
                     <div class="mt-4 bg-stone-100 p-3 rounded-lg border border-stone-300 text-xs">
                         <span class="font-bold text-stone-800">💡 溫馨打包小提示</span>
-                        <p class="text-stone-600 mt-1">今晚泡完暖呼呼的私人大湯後，大家可以輕鬆在民宿整理行李。明天早上 09:00 退房，行李上車直接開往由布院慢活，完全不匆忙！</p>
+                        <p class="text-stone-600 mt-1">今晚泡完暖呼呼的私人大湯後，大家可以輕鬆在民宿整理行李。明天早上 08:15 退房直接出發去吃麥當勞早餐，行李上車順路開往由布院慢活，完全不匆忙！</p>
                     </div>
 
                     <!-- 一鍵返回天數頂端按鈕 -->
@@ -1015,20 +1053,36 @@
                                 </p>
                             </div>
                             <div class="mt-3 space-y-2.5 leading-relaxed">
-                                <div class="bg-amber-50/90 p-2.5 rounded-lg border border-amber-200 text-stone-700">
+                                <div class="bg-amber-50/90 p-2.5 rounded-lg border border-amber-200 text-stone-700 space-y-1">
                                     <p class="font-bold text-amber-950">🍲 午餐策略（純現場隨緣、不強求排隊）：</p>
-                                    <p class="mt-1">
+                                    <p>
                                         ・<a href="https://maps.app.goo.gl/36gQCitAB1YQVKg67" target="_blank" class="text-blue-600 font-bold underline">由布釜飯「心」金鱗湖本店 地圖導航</a><br>
-                                        ・<strong>現場候位攻略：</strong>改為純現場隨緣制，於 <strong>10:15 散步路過時順手登記現場候位</strong>！若現場人潮過多、排不到第一輪入座，就直接灑脫放棄，留肚子給晚上熊本車站的「黑毛和牛燒肉圍爐」，完全不浪費時間乾等！
+                                        ・<strong>現場候位攻略：</strong>取消事前電話訂位！於 <strong>10:15 散步路過時順手登記現場候位</strong>（若能排進 10:30 第一輪就開心享用；若人潮過多排不到也完全不勉強，改吃街邊小吃，留肚子給晚上熊本頂級黑毛和牛燒肉圍爐）。
+                                    </p>
+                                    <p class="bg-white p-2 rounded border border-amber-200 text-[11px] text-red-900">
+                                        <strong>💴 釜飯心 2 大提示（若順利入座）：</strong>1. <strong>僅收現金 (Cash Only)</strong>：無法刷卡，全家預估約 22,000～25,000 日圓，請備足日幣現金；2. <strong>份量極大附豐盛前菜</strong>：每份均附一大盤在地野菜前菜且飯量十足，3 位寶貝與大人分食即可。
                                     </p>
                                 </div>
                                 <div class="bg-white p-2.5 rounded-lg border border-stone-200 text-stone-700">
                                     <p class="font-bold text-stone-900">🍡 由布院鹹甜街邊美食大巡禮（邊逛邊吃最愜意）：</p>
                                     <p class="mt-1">
-                                        ・<strong>甜食必狙擊：</strong>商店街起點 <strong>B-Speak 瑞士捲（P-Roll）</strong>、<strong>菊家布丁銅鑼燒</strong>、<strong>Milch 半熟起司蛋糕（買熱的 Hot 流沙爆漿）</strong>。<br>
-                                        ・<strong>鹹食熱呼呼：</strong><strong>湯布院金賞可樂餅</strong>、<strong>寺子屋本舗現烤仙貝＆醬油烤團子</strong>，以及沿途香氣撲鼻的 <strong>現炸唐揚雞＆豐後牛包子</strong>，長輩與三個寶貝（彎彎、肉肉、妞妞）隨時邊走邊吃、輕鬆又滿足！
+                                        ・<strong>甜食必狙擊：</strong>商店街起點 <strong>B-Speak 瑞士捲（P-Roll，10:00 開門先搶）</strong>、<strong>菊家布丁銅鑼燒</strong>、<strong>Milch 半熟起司蛋糕（買熱的 Hot 流沙爆漿）</strong>。<br>
+                                        ・<strong>鹹食熱呼呼：</strong><strong>湯布院金賞可樂餅（牛肉/起司/蟹肉奶油）</strong>、<strong>寺子屋本舗現烤仙貝＆醬油烤團子</strong>，以及沿途香氣撲鼻的 <strong>現炸唐揚雞＆豐後牛包子</strong>，長輩與三個寶貝（彎彎、肉肉、妞妞）隨時邊走邊吃、輕鬆又滿足！
                                     </p>
                                 </div>
+                            </div>
+                        </div>
+
+                        <!-- 13:30-15:30 省時高速回程與山田SA -->
+                        <div class="relative text-xs bg-sky-50/70 p-3 rounded-lg border border-sky-200" data-category="car">
+                            <div class="absolute -left-[22px] top-3.5 bg-sky-700 w-3 h-3 rounded-full"></div>
+                            <span class="text-xs font-mono font-bold text-sky-900 bg-sky-100 px-1.5 py-0.5 rounded">13:30 - 15:30 省時高速回程（車程約 1 小時 45 分鐘）</span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mt-1">
+                                <p class="text-stone-700 leading-relaxed">
+                                    由布院開完直接從當地「由布院IC」上高速公路【大分道 ➔ 鳥栖JCT ➔ 九州道】一路向南安全切回熊本（比從別府回熊本省下約 25 公里與 20 分鐘時間）。<br>
+                                    ・<strong>☕ 中途順路休息站：</strong>推薦停靠 <strong>【山田 SA (上り)】</strong>，下車舒展筋骨、喝杯熱黑咖啡或吃牛奶霜淇淋補充能量！
+                                </p>
+                                <button onclick="copyMapCode('166 735 414*37')" class="text-xs bg-amber-700 text-white px-2 py-0.5 rounded hover:bg-amber-800 font-mono">📋 山田SA MC: 166 735 414*37</button>
                             </div>
                         </div>
 
@@ -1057,8 +1111,9 @@
                         <!-- LIEBE 燒肉大團圓 -->
                         <div class="relative bg-red-50 p-4 rounded-xl border border-red-200 text-xs" data-category="food">
                             <div class="absolute -left-[22px] top-5 bg-red-700 w-3 h-3 rounded-full"></div>
-                            <span class="text-xs font-mono font-bold text-red-600 bg-red-100 px-1.5 py-0.5 rounded">18:30 圍爐</span>
-                            <h3 class="font-bold text-sm text-red-900 mt-1">晚餐5大3小提早慶祝除夕大團圓・黑毛和牛頂級燒肉大餐</h3>
+                            <span class="text-xs font-mono font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded">✅ 18:30 圍爐【訂位已確認・除夕大團圓燒肉饗宴】</span>
+                            <h3 class="font-bold text-sm text-red-900 mt-1.5">晚餐 5 大 3 小提早慶祝除夕大團圓・黑毛和牛頂級燒肉大餐</h3>
+                            <p class="text-stone-700 font-semibold mt-1">✅ 訂位確認：8 位（5大3小）已透過信用卡秘書完成訂位！</p>
                             <p class="text-stone-500 font-mono mt-1">📌 指定餐廳：<a href="https://www.google.com/maps/search/?api=1&query=%E5%92%8C%E7%89%9B%E7%87%92%E8%82%89+LIEBE+AMU+PLAZA+%E7%86%8A%E6%9C%AC%E5%BA%97" target="_blank" class="text-blue-600 underline">和牛燒肉 LIEBE (AMU PLAZA 熊本店) 地圖導航連結</a></p>
                             <p class="text-stone-600 mt-2 leading-relaxed">
                                 <strong>・飯店出門直達：</strong>因為飯店就在商圈旁，Check-in 後全家直接走路即可直奔餐廳！今晚兩位辛苦的司機可以徹底放鬆、跟家人們開懷暢飲乾杯、大口咬下頂級黑毛和牛，熱熱鬧鬧提前慶祝除夕大團圓！吃飽後直接散步回房間，體驗滿分！
@@ -1264,7 +1319,7 @@
                                 <label class="flex items-start gap-2 text-stone-600"><input type="checkbox" id="shop-4" class="shop-item mt-0.5 rounded text-amber-700"> <span>小林製藥 10小時加濕護喉口罩：就寢用，附濾片防暖氣房乾癢。</span></label>
                                 <label class="flex items-start gap-2 text-stone-600"><input type="checkbox" id="shop-5" class="shop-item mt-0.5 rounded text-amber-700"> <span>Wakamoto 若元錠 / 太田胃散：大餐應酬、腸胃不適必備藥。</span></label>
                                 <label class="flex items-start gap-2 text-stone-600"><input type="checkbox" id="shop-6" class="shop-item mt-0.5 rounded text-amber-700"> <span>EVE止痛藥 (藍色/銀色款)：居家備有，減緩頭痛生理痛神速。</span></label>
-                                <label class="flex items-start gap-2 text-stone-600"><input type="checkbox" id="shop-7" class="shop-item mt-0.5 rounded text-amber-700"> <span>MEDICARE內炎/喉嚨痛噴霧：緩解破洞、舌炎與出國燥熱腫痛。</span></label>
+                                <label class="flex items-start gap-2 text-stone-600"><input type="checkbox" id="shop-7" class="shop-item mt-0.5 rounded text-amber-700"> <span>MEDICARE口內炎/喉嚨痛噴霧：緩解破洞、舌炎與出國燥熱腫痛。</span></label>
                                 <label class="flex items-start gap-2 text-stone-600"><input type="checkbox" id="shop-8" class="shop-item mt-0.5 rounded text-amber-700"> <span>曼秀雷敦夜間修護潤唇精華(Repair ONE)：深度修護、防乾裂。</span></label>
                                 <label class="flex items-start gap-2 text-stone-600"><input type="checkbox" id="shop-9" class="shop-item mt-0.5 rounded text-amber-700"> <span>Biore 冷感濕巾：應對超強暖氣房與長途開車降溫清爽神物。</span></label>
                                 <label class="flex items-start gap-2 text-stone-600"><input type="checkbox" id="shop-10" class="shop-item mt-0.5 rounded text-amber-700"> <span>DHC 速攻藍莓/鐵質/維他命D：高吸收率護眼及每日基礎保養。</span></label>
@@ -1338,7 +1393,7 @@
 
     <footer class="max-w-5xl mx-auto text-center my-12 text-xs text-stone-400">
         🍁 一口美景、一口美食，祝 5大3小家族自駕溫泉冬日之旅大飽口福、大獲全勝！<br>
-        <span class="font-mono mt-1 block">熊本・別府冬日自駕終極整合手冊 v70_mobile</span>
+        <span class="font-mono mt-1 block">熊本・別府冬日自駕終極整合手冊 v71_mobile</span>
     </footer>
 
     <!-- JavaScript 交互與 LocalStorage 存取 -->
@@ -1421,39 +1476,59 @@
 
         // 儲存勾選狀態至 LocalStorage
         function saveChecklistState() {
-            var checklist = {};
-            document.querySelectorAll('input[type="checkbox"]').forEach(function(box) {
-                if (box.id) {
-                    checklist[box.id] = box.checked;
-                }
-            });
-            localStorage.setItem('kumamoto_checklist_state', JSON.stringify(checklist));
+            try {
+                var checklist = {};
+                document.querySelectorAll('input[type="checkbox"]').forEach(function(box) {
+                    if (box.id) {
+                        checklist[box.id] = box.checked;
+                    }
+                });
+                localStorage.setItem('kumamoto_checklist_state', JSON.stringify(checklist));
+            } catch (e) {
+                // 忽略無痕模式或受限環境的儲存錯誤
+            }
         }
 
         // 載入勾選狀態
         function loadChecklistState() {
-            var saved = localStorage.getItem('kumamoto_checklist_state');
-            if (saved) {
-                try {
+            try {
+                var saved = localStorage.getItem('kumamoto_checklist_state');
+                if (saved) {
                     var checklist = JSON.parse(saved);
                     Object.keys(checklist).forEach(function(id) {
                         var box = document.getElementById(id);
                         if (box) box.checked = checklist[id];
                     });
-                } catch(e) {
-                    console.error('無效的儲存狀態:', e);
                 }
+            } catch (e) {
+                // 忽略讀取錯誤
             }
         }
 
-        // 複製 Map Code
+        // 複製 Map Code（支援跨瀏覽器與內嵌視窗）
         function copyMapCode(code) {
+            var fallbackCopy = function(text) {
+                var textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                } catch (err) {}
+                document.body.removeChild(textArea);
+                showToast('已複製導航碼: ' + text);
+            };
+
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(code).then(function() {
                     showToast('已複製導航碼: ' + code);
+                }).catch(function() {
+                    fallbackCopy(code);
                 });
             } else {
-                showToast('已複製導航碼: ' + code);
+                fallbackCopy(code);
             }
         }
 
