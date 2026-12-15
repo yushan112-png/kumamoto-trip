@@ -3,340 +3,1002 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>熊本旅遊記帳手帳｜Kumamoto Expense Tracker</title>
-  <!-- Google Fonts: Noto Sans TC & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            washi: '#FAF8F5',
-            card: '#FFFFFF',
-            kumamoto: {
-              DEFAULT: '#C84B31',
-              dark: '#A63A23',
-              light: '#FDF2F0'
-            },
-            indigoJp: {
-              DEFAULT: '#2D4263',
-              dark: '#1E2D45',
-              light: '#EEF2F7'
-            },
-            borderJp: '#E6E1D6',
-            ink: '#2B2B2B',
-            muted: '#6E6A63'
-          },
-          fontFamily: {
-            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
+  <title>熊本旅遊記帳與分帳手帳｜2027 熊本・別府自駕行</title>
   <style>
-    body {
-      background-color: #FAF8F5;
-      color: #2B2B2B;
-      -webkit-tap-highlight-color: transparent;
-      padding-bottom: 84px; /* 預留底部導覽列空間 */
+    /* ==========================================================================
+       熊本旅遊記帳與分帳手帳 - 100% 離線內建樣式表 (無任何外部 CDN 相依)
+       ========================================================================== */
+    :root {
+      --navy: #1E3A5F;
+      --navy-dark: #152944;
+      --navy-light: #EEF3F8;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --amber-deep: #B45309;
+      --amber-light: #FEF3C7;
+      --emerald: #059669;
+      --emerald-light: #D1FAE5;
+      --rose: #E11D48;
+      --rose-light: #FFE4E6;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
     }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Helvetica Neue", sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
-    /* 隱藏捲軸但保留滑動功能 */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .gap-1 { gap: 4px; }
+    .gap-1-5 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .w-full { width: 100%; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .font-bold { font-weight: 700; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .text-base { font-size: 16px; }
+    .text-muted { color: var(--muted); }
+    .text-navy { color: var(--navy); }
+    .text-amber { color: var(--amber-deep); }
+    .text-emerald { color: var(--emerald); }
+    .text-rose { color: var(--rose); }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+
+    /* 頂部固定列 */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-md);
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 0 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--amber);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      background: rgba(5, 150, 105, 0.28);
+      color: #A7F3D0;
+      border: 1px solid rgba(167, 243, 208, 0.35);
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .rate-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .rate-box label {
+      font-size: 11px;
+      color: #E2E8F0;
+      white-space: nowrap;
+    }
+
+    .rate-input {
+      width: 72px;
+      background: #FFFFFF;
+      color: var(--navy);
+      border: none;
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* 4 格 KPI 總覽卡片 */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 8px 0 10px;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-strip {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 6px 9px;
+    }
+
+    .kpi-card.highlight {
+      background: rgba(245, 158, 11, 0.26);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      color: #CBD5E1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-card.highlight .kpi-label {
+      color: #FDE68A;
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-val { font-size: 16px; }
+      .kpi-label { font-size: 11px; }
+    }
+
+    /* 區塊卡片 */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .title-bar {
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--amber);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* 表單與觸控友善元素 (最小高度 44px) */
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input-ctrl, .select-ctrl {
+      width: 100%;
+      min-height: 44px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--ink);
+      font-family: inherit;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .input-ctrl:focus, .select-ctrl:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #FFFFFF;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .seg-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .seg-btn.active-amber {
+      background: var(--amber-dark);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* 藥丸快選按鈕 (Chips) */
+    .chip-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
       scrollbar-width: none;
     }
-    /* 11 欄表格固定表頭與橫向捲動優化 */
-    .table-container {
+    .chip-scroll::-webkit-scrollbar { display: none; }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      min-height: 40px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s;
+    }
+
+    .chip:active { transform: scale(0.97); }
+
+    .chip.active-navy {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .chip.active-amber {
+      background: var(--amber-dark);
+      border-color: var(--amber-dark);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .chip.active-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .grid-item-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-item-row {
+        grid-template-columns: 2fr 1fr 1.2fr;
+      }
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: transparent;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .qty-btn:active { background: #E2E8F0; }
+
+    .qty-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .qty-input:focus { outline: none; }
+
+    /* 分帳控制面板 */
+    .split-panel {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .member-split-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 46px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.12s;
+      min-width: 92px;
+    }
+
+    .member-split-chip.selected {
+      border-color: var(--emerald);
+      background: #ECFDF5;
+    }
+
+    .member-split-chip .m-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .member-split-chip.selected .m-name {
+      color: #065F46;
+    }
+
+    .member-split-chip .m-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .member-split-chip.selected .m-sub {
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .exact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 46px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      margin-bottom: 6px;
+    }
+
+    .exact-input {
+      width: 125px;
+      min-height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* 摺疊區塊 */
+    .collapse-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #F8FAFC;
+      overflow: hidden;
+    }
+
+    .collapse-trigger {
+      width: 100%;
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .collapse-body {
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+
+    /* 按鈕樣式 */
+    .btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-amber { background: var(--amber-dark); color: #FFFFFF; }
+    .btn-navy { background: var(--navy); color: #FFFFFF; }
+    .btn-emerald { background: var(--emerald); color: #FFFFFF; }
+    .btn-rose-outline { background: var(--rose-light); color: var(--rose); border: 1px solid #FECDD3; }
+    .btn-outline { background: #FFFFFF; color: var(--ink); border: 1px solid var(--border); }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+
+    .btn-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 520px) {
+      .btn-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* 明細卡片與標籤 */
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .badge-navy { background: var(--navy-light); color: var(--navy); }
+    .badge-amber { background: var(--amber-light); color: var(--amber-deep); }
+    .badge-emerald { background: var(--emerald-light); color: #065F46; }
+    .badge-gray { background: #F1F5F9; color: var(--muted); }
+
+    .ledger-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .ledger-card.has-summary {
+      border-color: #FCD34D;
+      background: #FFFBEB;
+    }
+
+    /* 11 欄完整表格 */
+    .table-scroll {
       overflow-x: auto;
       max-height: 68vh;
-      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
     }
-    .table-container thead th {
+
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    table.ref-table th {
       position: sticky;
       top: 0;
       z-index: 10;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 9px 10px;
+      text-align: left;
+      border-right: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    table.ref-table th.num, table.ref-table td.num {
+      text-align: right;
+    }
+
+    table.ref-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+
+    table.ref-table tr.divider-row td {
+      background: var(--navy-light);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 11px;
+      border-top: 2px dashed var(--navy);
+      padding: 5px 10px;
+    }
+
+    table.ref-table tfoot td {
+      position: sticky;
+      bottom: 0;
+      background: #F1F5F9;
+      font-weight: 800;
+      border-top: 2px solid var(--navy);
+      padding: 9px 10px;
+    }
+
+    /* 分帳轉帳卡片 */
+    .transfer-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+      border: 1.5px solid #BFDBFE;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+
+    .balance-row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .balance-header {
+      min-height: 54px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .balance-header:hover { background: #F8FAFC; }
+
+    .balance-detail {
+      border-top: 1px dashed var(--border);
+      background: #F8FAFC;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    /* 成員管理列 */
+    .roster-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #F8FAFC;
+      margin-bottom: 8px;
+    }
+
+    /* 底部固定 3 分頁導覽列 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-grid {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 66px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 40px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--amber);
+    }
+
+    .nav-icon {
+      font-size: 19px;
+      line-height: 1.1;
+    }
+
+    /* Toast 與自訂對話框 */
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 100;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 380px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-kumamoto selection:text-white">
+<body>
 
-  <!-- Toast 訊息提示框 (取代 alert) -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
-    <div id="toast-inner" class="bg-indigoJp text-white text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
-      <span id="toast-icon">✓</span>
-      <span id="toast-msg">已儲存</span>
-    </div>
-  </div>
+  <!-- Toast 通知提示 -->
+  <div id="toast" class="toast">✓ 已儲存</div>
 
-  <!-- 自訂確認對話框 (取代 confirm) -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-borderJp max-w-sm w-full p-5 shadow-xl">
-      <h3 id="confirm-title" class="text-lg font-bold text-ink mb-2">確認操作</h3>
-      <p id="confirm-desc" class="text-sm text-muted mb-5 leading-relaxed">確定要執行此操作嗎？</p>
-      <div class="flex gap-3 justify-end">
-        <button id="confirm-cancel" type="button" class="px-4 py-2.5 rounded-xl border border-borderJp text-sm font-medium text-ink hover:bg-washi active:scale-95 transition">取消</button>
-        <button id="confirm-ok" type="button" class="px-4 py-2.5 rounded-xl bg-kumamoto text-white text-sm font-medium hover:bg-kumamoto-dark active:scale-95 transition">確定執行</button>
+  <!-- 自訂確認對話框 -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 id="confirm-title" class="text-base font-bold text-navy" style="margin:0 0 8px;">確認操作</h3>
+      <p id="confirm-desc" class="text-sm text-muted" style="margin:0 0 18px;">確定要執行嗎？</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="confirm-cancel" class="btn btn-outline btn-sm">取消</button>
+        <button type="button" id="confirm-ok" class="btn btn-amber btn-sm">確定</button>
       </div>
     </div>
   </div>
 
-  <!-- 頂部品牌列與匯率設定 + 儀表板 -->
-  <header class="bg-white border-b border-borderJp shadow-xs">
-    <div class="max-w-5xl mx-auto px-4 pt-3 pb-4">
-      <!-- 標題與匯率調整列 -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-borderJp/70">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-kumamoto text-white flex items-center justify-center font-bold text-lg shadow-xs">
-            熊
-          </div>
+  <!-- ========================================================================
+       頂部固定列：標題、匯率設定與 4 項即時 KPI 總覽
+       ======================================================================== -->
+  <header class="top-header">
+    <div class="container">
+      <div class="header-top-row">
+        <div class="brand-box">
+          <div class="brand-badge">熊</div>
           <div>
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-ink leading-tight">熊本旅遊記帳手帳</h1>
-            <p class="text-[11px] text-muted">離線自動儲存・支援 11 欄對帳格式</p>
+            <h1 class="brand-title">熊本旅遊記帳與分帳手帳</h1>
+            <div class="offline-pill">● 100% 離線就緒・2027/1/31–2/5 熊本別府行</div>
           </div>
         </div>
-
-        <!-- 參考匯率即時設定 -->
-        <div class="flex items-center gap-1.5 bg-washi border border-borderJp rounded-xl px-2.5 py-1.5">
-          <label for="rate-input" class="text-xs font-medium text-muted whitespace-nowrap">匯率 JPY→TWD</label>
-          <input
-            id="rate-input"
-            type="number"
-            step="0.0001"
-            min="0.001"
-            value="0.215"
-            class="w-20 text-right font-bold text-sm text-kumamoto bg-white border border-borderJp rounded-lg px-2 py-1 tabular-nums focus:outline-none focus:border-kumamoto"
-          />
+        <div class="rate-box">
+          <label for="rate-input">匯率 JPY→TWD</label>
+          <input id="rate-input" class="rate-input tabular-nums" type="number" step="0.0001" min="0.001" value="0.215" />
         </div>
       </div>
 
-      <!-- 四張即時統計儀表板卡片 -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3">
-        <!-- 卡片 1：行前台幣合計 -->
-        <div class="bg-washi/80 border border-borderJp rounded-xl p-2.5 sm:p-3">
-          <div class="text-[11px] font-medium text-muted flex items-center justify-between">
-            <span>行前台幣合計</span>
-            <span class="px-1.5 py-0.5 rounded bg-indigoJp-light text-indigoJp text-[10px]">TWD</span>
-          </div>
-          <div id="stat-pre-twd" class="text-base sm:text-lg font-bold text-indigoJp tabular-nums mt-1">NT$0</div>
+      <div class="kpi-strip tabular-nums">
+        <div class="kpi-card">
+          <div class="kpi-label">行前台幣合計</div>
+          <div id="kpi-pre-twd" class="kpi-val">NT$0</div>
         </div>
-
-        <!-- 卡片 2：當地日幣合計 -->
-        <div class="bg-washi/80 border border-borderJp rounded-xl p-2.5 sm:p-3">
-          <div class="text-[11px] font-medium text-muted flex items-center justify-between">
-            <span>當地日幣合計</span>
-            <span class="px-1.5 py-0.5 rounded bg-kumamoto-light text-kumamoto text-[10px]">JPY</span>
-          </div>
-          <div id="stat-local-jpy" class="text-base sm:text-lg font-bold text-ink tabular-nums mt-1">¥0</div>
+        <div class="kpi-card">
+          <div class="kpi-label">當地日幣合計</div>
+          <div id="kpi-local-jpy" class="kpi-val">¥0</div>
         </div>
-
-        <!-- 卡片 3：當地台幣估算 -->
-        <div class="bg-washi/80 border border-borderJp rounded-xl p-2.5 sm:p-3">
-          <div class="text-[11px] font-medium text-muted flex items-center justify-between">
-            <span>當地台幣估算</span>
-            <span class="text-[10px] text-muted">依匯率換算</span>
-          </div>
-          <div id="stat-local-twd-est" class="text-base sm:text-lg font-bold text-ink tabular-nums mt-1">NT$0</div>
+        <div class="kpi-card">
+          <div class="kpi-label">當地台幣估算合計</div>
+          <div id="kpi-local-twd" class="kpi-val">NT$0</div>
         </div>
-
-        <!-- 卡片 4：全部台幣實付/小結總計 -->
-        <div class="bg-kumamoto-light/60 border border-kumamoto/30 rounded-xl p-2.5 sm:p-3">
-          <div class="text-[11px] font-bold text-kumamoto flex items-center justify-between">
-            <span>台幣實付/小結總計</span>
-            <span class="text-[10px] font-normal">含行前+當地</span>
-          </div>
-          <div id="stat-grand-twd" class="text-base sm:text-xl font-bold text-kumamoto tabular-nums mt-1">NT$0</div>
+        <div class="kpi-card highlight">
+          <div class="kpi-label">全部台幣實付/小結總計</div>
+          <div id="kpi-grand-twd" class="kpi-val">NT$0</div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- 主內容區塊 -->
-  <main class="max-w-5xl mx-auto px-4 pt-4">
+  <main class="container">
 
-    <!-- ========================================== -->
-    <!-- 分頁 1：記帳與明細                          -->
-    <!-- ========================================== -->
-    <section id="tab-record" class="space-y-5">
-
-      <!-- 快速記帳表單卡片 -->
-      <div class="bg-white border border-borderJp rounded-2xl p-4 sm:p-5 shadow-xs">
-        <div class="flex items-center justify-between mb-3">
-          <h2 id="form-heading" class="text-base font-bold text-ink flex items-center gap-2">
-            <span class="w-2 h-5 rounded-full bg-kumamoto inline-block"></span>
-            <span>新增消費紀錄</span>
-          </h2>
-          <button id="btn-cancel-edit" type="button" class="hidden text-xs font-medium text-kumamoto bg-kumamoto-light px-3 py-1.5 rounded-lg">
-            取消編輯
-          </button>
+    <!-- ======================================================================
+         分頁 1：記帳與明細 (Form + Filters + Cards & 11-Col Table)
+         ====================================================================== -->
+    <section id="tab-records">
+      <!-- 1A. 單手快速記帳表單 -->
+      <div class="section-card">
+        <div class="section-title">
+          <div><span class="title-bar"></span><span id="form-mode-title">新增消費與分帳</span></div>
+          <button type="button" id="btn-cancel-edit" class="btn btn-rose-outline btn-sm hidden">取消編輯</button>
         </div>
 
-        <form id="expense-form" class="space-y-4">
+        <form id="expense-form">
           <input type="hidden" id="edit-id" value="" />
 
-          <!-- 1. 支出類型切換 (日本當地 JPY vs 行前台幣 TWD) -->
-          <div class="grid grid-cols-2 gap-2 p-1 bg-washi rounded-xl border border-borderJp">
-            <button type="button" data-type="local" class="type-btn py-2.5 px-3 rounded-lg text-sm font-bold transition bg-kumamoto text-white shadow-xs">
-              🇯🇵 日本當地支出 (JPY)
-            </button>
-            <button type="button" data-type="pre" class="type-btn py-2.5 px-3 rounded-lg text-sm font-medium text-muted hover:text-ink transition">
-              🇹🇼 行前台幣支出 (TWD)
-            </button>
+          <!-- 日期與 2027/1/31-2/5 行程快捷按鈕 -->
+          <div class="mb-3">
+            <label class="field-label" for="input-date">消費日期（點選快捷鍵或自選）</label>
+            <div class="flex flex-col gap-2">
+              <input type="date" id="input-date" class="input-ctrl tabular-nums" required />
+              <div id="date-presets" class="chip-scroll"></div>
+            </div>
           </div>
 
-          <!-- 2. 日期選擇器 + 行程快選按鈕 -->
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="input-date" class="text-xs font-bold text-muted">消費日期</label>
-              <span class="text-[11px] text-muted">可點選下方行程快捷鍵</span>
+          <!-- 付款方式 -->
+          <div class="mb-3">
+            <label class="field-label">付款方式（選擇台幣付款方式將自動切換為台幣輸入）</label>
+            <div id="payment-chips" class="chip-wrap"></div>
+          </div>
+
+          <!-- 消費類別 -->
+          <div class="mb-3">
+            <label class="field-label">消費類別</label>
+            <div id="category-chips" class="chip-wrap"></div>
+          </div>
+
+          <!-- 項目名稱、數量與單價 -->
+          <div class="grid-item-row mb-3">
+            <div>
+              <label class="field-label" for="input-item">項目名稱</label>
+              <input type="text" id="input-item" class="input-ctrl" required placeholder="例如：勝烈亭豬排、租車加油、藥妝..." />
             </div>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input
-                id="input-date"
-                type="date"
-                required
-                class="sm:w-44 bg-washi border border-borderJp rounded-xl px-3 py-2 text-sm font-medium text-ink tabular-nums focus:outline-none focus:border-kumamoto focus:bg-white"
-              />
-              <div id="quick-dates" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                <!-- 由 JS 動態填入快捷日期按鈕 -->
+            <div>
+              <label class="field-label" for="input-qty">數量</label>
+              <div class="qty-stepper">
+                <button type="button" id="qty-minus" class="qty-btn">−</button>
+                <input type="number" id="input-qty" class="qty-input tabular-nums" step="1" value="1" required />
+                <button type="button" id="qty-plus" class="qty-btn">＋</button>
               </div>
             </div>
-          </div>
-
-          <!-- 3. 付款方式快選按鈕 (Chips) -->
-          <div>
-            <label class="block text-xs font-bold text-muted mb-1.5">付款方式</label>
-            <div id="payment-chips" class="flex flex-wrap gap-1.5">
-              <!-- 由 JS 動態生成 -->
+            <div>
+              <label class="field-label" id="price-label" for="input-price">日幣單價 (¥)</label>
+              <input type="number" id="input-price" class="input-ctrl tabular-nums font-bold" step="any" required placeholder="支援負數折扣/退稅" />
             </div>
           </div>
 
-          <!-- 4. 類別快選按鈕 (Chips) -->
-          <div>
-            <label class="block text-xs font-bold text-muted mb-1.5">消費類別</label>
-            <div id="category-chips" class="flex flex-wrap gap-1.5">
-              <!-- 由 JS 動態生成 -->
+          <!-- 即時小計預覽 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3" style="background:var(--navy-light); padding:10px 12px; border-radius:12px;">
+            <span class="text-xs font-bold text-navy">即時金額換算</span>
+            <div class="text-sm font-bold tabular-nums">
+              <span id="live-jpy-sub" class="text-navy">日幣小計：¥0</span>
+              <span style="margin:0 6px; color:#CBD5E1;">|</span>
+              <span id="live-twd-sub" class="text-amber">台幣：NT$0</span>
             </div>
           </div>
 
-          <!-- 5. 項目名稱、數量步進器、單價輸入 -->
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1">
-            <!-- 項目名稱 -->
-            <div class="sm:col-span-6">
-              <label for="input-item" class="block text-xs font-bold text-muted mb-1">項目名稱</label>
-              <input
-                id="input-item"
-                type="text"
-                required
-                placeholder="例如：勝烈亭豬排、熊本熊部長周邊、加油..."
-                class="w-full bg-washi border border-borderJp rounded-xl px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-kumamoto focus:bg-white"
-              />
+          <!-- 付款人與分攤方式 -->
+          <div class="split-panel mb-3">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-navy">🤝 付款人與分攤設定</span>
+              <span id="split-summary-badge" class="badge badge-emerald">全員 5 人均分</span>
             </div>
 
-            <!-- 數量步進器 -->
-            <div class="sm:col-span-3">
-              <label for="input-qty" class="block text-xs font-bold text-muted mb-1">數量</label>
-              <div class="flex items-center bg-washi border border-borderJp rounded-xl overflow-hidden">
-                <button type="button" id="qty-minus" class="w-11 h-10 flex items-center justify-center text-lg font-bold text-ink hover:bg-borderJp/40 active:bg-borderJp transition">−</button>
-                <input
-                  id="input-qty"
-                  type="number"
-                  step="1"
-                  value="1"
-                  required
-                  class="w-full text-center bg-transparent text-sm font-bold text-ink tabular-nums focus:outline-none"
-                />
-                <button type="button" id="qty-plus" class="w-11 h-10 flex items-center justify-center text-lg font-bold text-ink hover:bg-borderJp/40 active:bg-borderJp transition">＋</button>
+            <!-- 付款人 (誰先代墊) -->
+            <div class="mb-3">
+              <label class="field-label" style="font-size:11px;">付款人（誰先代墊）</label>
+              <div id="payer-chips" class="chip-wrap"></div>
+            </div>
+
+            <!-- 分攤方式切換 -->
+            <div class="mb-2">
+              <label class="field-label" style="font-size:11px;">分攤方式</label>
+              <div class="segmented">
+                <button type="button" class="seg-btn active" data-splitmode="equal">均分</button>
+                <button type="button" class="seg-btn" data-splitmode="exact">自訂金額</button>
               </div>
             </div>
 
-            <!-- 單價輸入 (支援負數折抵) -->
-            <div class="sm:col-span-3">
-              <label for="input-price" id="label-price" class="block text-xs font-bold text-muted mb-1">日幣單價 (¥)</label>
-              <input
-                id="input-price"
-                type="number"
-                step="any"
-                required
-                placeholder="可填負數折抵"
-                class="w-full bg-washi border border-borderJp rounded-xl px-3.5 py-2.5 text-sm font-bold text-ink tabular-nums placeholder:font-normal placeholder:text-muted/60 focus:outline-none focus:border-kumamoto focus:bg-white"
-              />
+            <!-- 模式 A：均分 -->
+            <div id="split-box-equal" class="mt-2">
+              <div class="flex flex-wrap gap-1-5 mb-2">
+                <button type="button" class="chip" data-quickgroup="all">全員 5 人均分</button>
+                <button type="button" class="chip" data-quickgroup="ann_jash">Ann + Jash</button>
+                <button type="button" class="chip" data-quickgroup="pie_wei">Pie + Wei</button>
+                <button type="button" class="chip" data-quickgroup="payer_only">僅付款人自付</button>
+              </div>
+              <div id="equal-members-grid" class="flex flex-wrap gap-1-5"></div>
+            </div>
+
+            <!-- 模式 B：自訂金額 -->
+            <div id="split-box-exact" class="mt-2 hidden">
+              <div class="flex items-center justify-between mb-2 text-xs">
+                <span id="exact-remaining-text" class="font-bold text-amber tabular-nums">尚餘未分配：¥0</span>
+                <button type="button" id="btn-fill-remaining" class="btn btn-outline btn-sm">剩餘自動填入</button>
+              </div>
+              <div id="exact-members-list"></div>
             </div>
           </div>
 
-          <!-- 6. 收據「小結」摺疊/展開欄位 -->
-          <div class="border border-borderJp rounded-xl bg-washi/60 overflow-hidden">
-            <button type="button" id="toggle-subtotal-box" class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-indigoJp hover:bg-washi transition">
-              <span class="flex items-center gap-1.5">
-                <span>🧾</span>
-                <span>收據小結 / 信用卡帳單實付金額（選填，多品項同張收據用）</span>
-              </span>
-              <span id="subtotal-arrow" class="transition-transform duration-200">▼</span>
+          <!-- 收據小結折疊區 (選填) -->
+          <div class="collapse-box mb-3">
+            <button type="button" id="btn-toggle-reconcile" class="collapse-trigger">
+              <span>🧾 收據小結 / 帳單實付（選填，多品項同張收據對帳用）</span>
+              <span id="reconcile-arrow">▼</span>
             </button>
-            <div id="subtotal-box-content" class="hidden px-3.5 pb-3.5 pt-1 border-t border-borderJp/70 space-y-2.5">
-              <p class="text-[11px] text-muted leading-relaxed">
-                若同一張收據有多筆品項，可於最後一筆填入「整張收據日幣總額」與「信用卡實際請款台幣金額（含海外手續費）」，總表將優先採計台幣小結進行對帳。
+            <div id="reconcile-body" class="collapse-body hidden">
+              <p class="text-xs text-muted" style="margin:0 0 10px;">
+                同一張收據有多筆品項時，可在最後一筆填入整張收據的「日幣小結」與信用卡帳單實際請款的「台幣小結」，總計與分帳將優先採計台幣小結。
               </p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="grid-item-row" style="grid-template-columns: 1fr 1fr;">
                 <div id="wrap-jpy-summary">
-                  <label for="input-jpy-summary" class="block text-xs font-medium text-muted mb-1">日幣小結（整張收據日幣總額）</label>
-                  <input
-                    id="input-jpy-summary"
-                    type="number"
-                    step="any"
-                    placeholder="選填，例如：4580"
-                    class="w-full bg-white border border-borderJp rounded-xl px-3 py-2 text-sm tabular-nums focus:outline-none focus:border-indigoJp"
-                  />
+                  <label class="field-label" for="input-jpy-summary">日幣小結（收據總額）</label>
+                  <input type="number" id="input-jpy-summary" class="input-ctrl tabular-nums" step="any" placeholder="例如：8500" />
                 </div>
                 <div>
-                  <label for="input-twd-summary" class="block text-xs font-medium text-muted mb-1">台幣小結（帳單實際請款台幣）</label>
-                  <input
-                    id="input-twd-summary"
-                    type="number"
-                    step="any"
-                    placeholder="選填，例如：998"
-                    class="w-full bg-white border border-borderJp rounded-xl px-3 py-2 text-sm tabular-nums focus:outline-none focus:border-indigoJp"
-                  />
+                  <label class="field-label" for="input-twd-summary">台幣小結（帳單實付）</label>
+                  <input type="number" id="input-twd-summary" class="input-ctrl tabular-nums" step="any" placeholder="例如：1860" />
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 7. 即時換算預覽列 -->
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-indigoJp-light/70 border border-indigoJp/15 rounded-xl px-3.5 py-2.5">
-            <span class="text-xs font-medium text-indigoJp">即時計算預覽</span>
-            <div class="flex items-center gap-3 text-sm font-bold tabular-nums">
-              <span id="preview-jpy" class="text-ink">日幣小計：¥0</span>
-              <span class="text-borderJp">|</span>
-              <span id="preview-twd" class="text-kumamoto">台幣金額：NT$0</span>
-            </div>
-          </div>
-
-          <!-- 8. 雙送出按鈕 -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-            <button
-              type="submit"
-              data-mode="normal"
-              class="w-full py-3 px-4 rounded-xl bg-kumamoto hover:bg-kumamoto-dark text-white font-bold text-sm shadow-xs active:scale-[0.99] transition flex items-center justify-center gap-1.5"
-            >
+          <!-- 雙儲存按鈕 -->
+          <div class="btn-grid-2">
+            <button type="submit" class="btn btn-amber">
               <span>✓</span>
-              <span id="btn-submit-text">儲存此筆</span>
+              <span id="btn-submit-label">儲存此筆</span>
             </button>
-            <button
-              type="button"
-              id="btn-save-continue"
-              class="w-full py-3 px-4 rounded-xl bg-indigoJp hover:bg-indigoJp-dark text-white font-bold text-sm shadow-xs active:scale-[0.99] transition flex items-center justify-center gap-1.5"
-            >
+            <button type="button" id="btn-save-continue" class="btn btn-navy">
               <span>＋</span>
               <span>儲存並續記同張收據</span>
             </button>
@@ -344,237 +1006,210 @@
         </form>
       </div>
 
-      <!-- 雙模式明細檢視與篩選區塊 -->
-      <div class="bg-white border border-borderJp rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5">
-        <!-- 標題與檢視切換器 -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <h2 class="text-base font-bold text-ink">消費明細紀錄</h2>
-            <span id="record-count-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-washi border border-borderJp text-muted tabular-nums">0 筆</span>
+      <!-- 1B. 消費明細清單與 11 欄表格檢視 -->
+      <div class="section-card">
+        <div class="section-title">
+          <div>
+            <span class="title-bar"></span>
+            <span>消費明細列表</span>
+            <span id="ledger-count" class="badge badge-gray tabular-nums" style="margin-left:6px;">0 筆</span>
           </div>
-
-          <!-- 檢視模式切換：手機卡片 vs 11 欄表格 -->
-          <div class="inline-flex p-1 bg-washi border border-borderJp rounded-xl">
-            <button type="button" data-view="card" class="view-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-ink shadow-xs transition">
-              📱 手機卡片檢視
-            </button>
-            <button type="button" data-view="table" class="view-mode-btn px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink transition">
-              📊 11 欄完整表格
-            </button>
+          <div class="segmented" style="width:auto; min-width:210px;">
+            <button type="button" class="seg-btn active" data-viewmode="cards" style="min-height:36px; padding:4px 10px; font-size:12px;">📱 手機卡片檢視</button>
+            <button type="button" class="seg-btn" data-viewmode="table" style="min-height:36px; padding:4px 10px; font-size:12px;">📊 11 欄完整表格</button>
           </div>
         </div>
 
-        <!-- 篩選與搜尋工具列 -->
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-          <!-- 範圍篩選 -->
-          <div class="sm:col-span-4 flex bg-washi p-1 rounded-xl border border-borderJp">
-            <button type="button" data-scope="all" class="scope-btn flex-1 py-1.5 rounded-lg text-xs font-bold bg-indigoJp text-white transition">全部</button>
-            <button type="button" data-scope="pre" class="scope-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink transition">行前</button>
-            <button type="button" data-scope="local" class="scope-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink transition">當地</button>
-          </div>
-
-          <!-- 類別篩選 -->
-          <div class="sm:col-span-3">
-            <select id="filter-category" class="w-full bg-washi border border-borderJp rounded-xl px-3 py-2 text-xs font-medium text-ink focus:outline-none focus:border-kumamoto">
-              <option value="all">所有類別</option>
-            </select>
-          </div>
-
-          <!-- 付款方式篩選 -->
-          <div class="sm:col-span-3">
-            <select id="filter-payment" class="w-full bg-washi border border-borderJp rounded-xl px-3 py-2 text-xs font-medium text-ink focus:outline-none focus:border-kumamoto">
-              <option value="all">所有付款方式</option>
-            </select>
-          </div>
-
-          <!-- 關鍵字搜尋 -->
-          <div class="sm:col-span-2">
-            <input
-              id="filter-search"
-              type="text"
-              placeholder="搜尋項目..."
-              class="w-full bg-washi border border-borderJp rounded-xl px-3 py-2 text-xs text-ink placeholder:text-muted/70 focus:outline-none focus:border-kumamoto focus:bg-white"
-            />
-          </div>
+        <!-- 篩選列：依日期、付款人、類別篩選 -->
+        <div class="grid-item-row mb-3" style="grid-template-columns: repeat(3, 1fr);">
+          <select id="filter-date" class="select-ctrl text-xs">
+            <option value="all">所有日期</option>
+          </select>
+          <select id="filter-payer" class="select-ctrl text-xs">
+            <option value="all">所有付款人</option>
+          </select>
+          <select id="filter-category" class="select-ctrl text-xs">
+            <option value="all">所有類別</option>
+          </select>
         </div>
 
-        <!-- 檢視 A：手機卡片檢視容器 -->
-        <div id="view-card-container" class="space-y-4 pt-1">
-          <!-- 由 JS 動態渲染分組卡片 -->
-        </div>
+        <!-- 手機卡片檢視 -->
+        <div id="ledger-cards-view"></div>
 
-        <!-- 檢視 B：11 欄完整表格檢視容器 -->
-        <div id="view-table-container" class="hidden pt-1">
-          <div class="table-container border border-borderJp rounded-xl">
-            <table class="w-full text-xs text-left border-collapse whitespace-nowrap tabular-nums">
+        <!-- 11 欄完整表格檢視 -->
+        <div id="ledger-table-view" class="hidden">
+          <div class="table-scroll">
+            <table class="ref-table tabular-nums">
               <thead>
-                <tr class="bg-indigoJp text-white">
-                  <th class="py-2.5 px-3 font-bold border-r border-white/15">日期</th>
-                  <th class="py-2.5 px-3 font-bold border-r border-white/15">付款方式</th>
-                  <th class="py-2.5 px-3 font-bold border-r border-white/15">類別</th>
-                  <th class="py-2.5 px-3 font-bold border-r border-white/15">項目</th>
-                  <th class="py-2.5 px-3 font-bold text-right border-r border-white/15">數量</th>
-                  <th class="py-2.5 px-3 font-bold text-right border-r border-white/15">日幣單價</th>
-                  <th class="py-2.5 px-3 font-bold text-right border-r border-white/15">日幣小計</th>
-                  <th class="py-2.5 px-3 font-bold text-right border-r border-white/15 bg-indigoJp-dark">日幣小結</th>
-                  <th class="py-2.5 px-3 font-bold text-right border-r border-white/15">台幣單價</th>
-                  <th class="py-2.5 px-3 font-bold text-right border-r border-white/15">台幣小計</th>
-                  <th class="py-2.5 px-3 font-bold text-right bg-kumamoto">台幣小結</th>
-                  <th class="py-2.5 px-3 font-bold text-center">操作</th>
+                <tr>
+                  <th>日期</th>
+                  <th>付款方式</th>
+                  <th>類別</th>
+                  <th>項目</th>
+                  <th class="num">數量</th>
+                  <th class="num">日幣單價</th>
+                  <th class="num">日幣小計</th>
+                  <th class="num" style="background:#152944;">日幣小結</th>
+                  <th class="num">台幣單價</th>
+                  <th class="num">台幣小計</th>
+                  <th class="num" style="background:var(--amber-deep);">台幣小結</th>
+                  <th>付款人</th>
+                  <th>分攤明細</th>
+                  <th style="text-align:center;">操作</th>
                 </tr>
               </thead>
-              <tbody id="table-body" class="divide-y divide-borderJp bg-white">
-                <!-- 由 JS 動態渲染 -->
-              </tbody>
+              <tbody id="ref-table-body"></tbody>
+              <tfoot id="ref-table-foot"></tfoot>
             </table>
           </div>
-          <p class="text-[11px] text-muted mt-2 text-right">💡 提示：左右滑動表格可檢視完整 11 欄數據（虛線分隔「行前支出」與「日本當地支出」）。</p>
+          <p class="text-xs text-muted text-right mt-2">💡 左右滑動表格可完整檢視與原圖 Excel 一致的 11 欄結構與分攤明細。</p>
         </div>
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 分頁 2：統計分析                            -->
-    <!-- ========================================== -->
-    <section id="tab-stats" class="hidden space-y-5">
-      <!-- 類別支出統計 -->
-      <div class="bg-white border border-borderJp rounded-2xl p-4 sm:p-5 shadow-xs">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-base font-bold text-ink flex items-center gap-2">
-            <span class="w-2 h-5 rounded-full bg-kumamoto inline-block"></span>
-            <span>消費類別佔比統計（依台幣計算）</span>
-          </h2>
-          <span id="stats-total-label" class="text-xs font-bold text-kumamoto tabular-nums">總計 NT$0</span>
+    <!-- ======================================================================
+         分頁 2：分帳與結算 (個人 5 人 / 合併家庭雙模式 + 最少轉帳路徑 + LINE 複製)
+         ====================================================================== -->
+    <section id="tab-settle" class="hidden">
+      <div class="section-card">
+        <div class="section-title">
+          <div><span class="title-bar"></span><span>分帳結算與轉帳建議</span></div>
         </div>
-        <div id="category-stats-list" class="space-y-3.5">
-          <!-- 由 JS 動態渲染長條圖 -->
+
+        <!-- 切換開關：個人 5 人結算 vs 合併家庭結算 -->
+        <div class="segmented mb-3">
+          <button type="button" class="seg-btn active" data-settlemode="person">👤 個人 5 人結算 (Ann/Jash/Pie/Wei/奶奶)</button>
+          <button type="button" class="seg-btn" data-settlemode="family">🏠 合併家庭結算 (Ann+Jash / Pie+Wei / 奶奶)</button>
         </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold text-navy">💸 最少轉帳路徑建議</span>
+          <button type="button" id="btn-copy-line" class="btn btn-emerald btn-sm">📋 一鍵複製 LINE 結算明細</button>
+        </div>
+
+        <div id="settlement-transfers-list"></div>
       </div>
 
-      <!-- 付款方式統計 -->
-      <div class="bg-white border border-borderJp rounded-2xl p-4 sm:p-5 shadow-xs">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-base font-bold text-ink flex items-center gap-2">
-            <span class="w-2 h-5 rounded-full bg-indigoJp inline-block"></span>
-            <span>付款方式彙整</span>
-          </h2>
-          <span class="text-xs text-muted">方便核對現金與各張信用卡</span>
+      <div class="section-card">
+        <div class="section-title">
+          <div><span class="title-bar"></span><span>各成員代墊與應分攤明細（點擊展開）</span></div>
         </div>
-        <div id="payment-stats-list" class="space-y-3.5">
-          <!-- 由 JS 動態渲染長條圖 -->
-        </div>
+        <div id="settlement-balances-list"></div>
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 分頁 3：匯出與管理                          -->
-    <!-- ========================================== -->
-    <section id="tab-export" class="hidden space-y-5">
-      <!-- CSV 匯出區塊 -->
-      <div class="bg-white border border-borderJp rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
-        <h2 class="text-base font-bold text-ink flex items-center gap-2">
-          <span class="w-2 h-5 rounded-full bg-kumamoto inline-block"></span>
-          <span>匯出 Excel / Google 試算表 (CSV)</span>
-        </h2>
-        <p class="text-xs text-muted leading-relaxed">
-          匯出包含完整 11 欄結構（日期、付款方式、類別、項目、數量、日幣單價、日幣小計、日幣小結、台幣單價、台幣小計、台幣小結）的 CSV 檔案，內建 UTF-8 BOM 編碼，手機或電腦用 Excel 開啟絕不亂碼。
+    <!-- ======================================================================
+         分頁 3：成員與備份 (成員管理 + 重設 5 人 + Excel CSV + JSON 備份)
+         ====================================================================== -->
+    <section id="tab-settings" class="hidden">
+      <!-- 成員管理 -->
+      <div class="section-card">
+        <div class="section-title">
+          <div><span class="title-bar"></span><span>付款與分帳成員管理</span></div>
+          <button type="button" id="btn-reset-roster" class="btn btn-outline btn-sm">↺ 重設為預設 5 人</button>
+        </div>
+        <p class="text-xs text-muted mb-3">
+          預設為 <b>Ann、Jash、Pie、Wei、奶奶</b> 5 位大人。您可隨時新增或移除成員，或一鍵還原為預設 5 人名單。
         </p>
-        <button id="btn-export-csv" type="button" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-kumamoto hover:bg-kumamoto-dark text-white font-bold text-sm shadow-xs active:scale-95 transition flex items-center justify-center gap-2">
-          <span>📥</span>
-          <span>一鍵下載 CSV 報表</span>
-        </button>
-      </div>
-
-      <!-- JSON 備份與還原區塊 -->
-      <div class="bg-white border border-borderJp rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
-        <h2 class="text-base font-bold text-ink flex items-center gap-2">
-          <span class="w-2 h-5 rounded-full bg-indigoJp inline-block"></span>
-          <span>完整資料備份與跨裝置轉移 (JSON)</span>
-        </h2>
-        <p class="text-xs text-muted leading-relaxed">
-          所有資料皆自動儲存於您目前瀏覽器的本機空間（localStorage）。若要換手機或與旅伴合併紀錄，可先匯出 JSON 備份檔再於另一台裝置匯入。
-        </p>
-        <div class="flex flex-wrap gap-3 pt-1">
-          <button id="btn-export-json" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-indigoJp hover:bg-indigoJp-dark text-white font-bold text-xs shadow-xs active:scale-95 transition">
-            📤 匯出 JSON 備份
-          </button>
-          <label class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-indigoJp text-indigoJp hover:bg-indigoJp-light font-bold text-xs text-center cursor-pointer active:scale-95 transition">
-            📂 匯入 JSON 還原
-            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
-          </label>
+        <div id="roster-editor-list"></div>
+        <div class="flex gap-2 mt-2">
+          <input type="text" id="input-new-member" class="input-ctrl" placeholder="輸入新成員姓名..." />
+          <button type="button" id="btn-add-member" class="btn btn-navy" style="white-space:nowrap;">＋ 新增成員</button>
         </div>
       </div>
 
-      <!-- 測試範例與資料重置 -->
-      <div class="bg-white border border-borderJp rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
-        <h2 class="text-base font-bold text-ink flex items-center gap-2">
-          <span class="w-2 h-5 rounded-full bg-muted inline-block"></span>
-          <span>範例測試與資料重置</span>
-        </h2>
-        <p class="text-xs text-muted leading-relaxed">
-          首次使用可載入 3 筆熊本行程範例（含行前機票與當地收據小結）體驗功能；正式出發前可一鍵清空所有資料。
-        </p>
-        <div class="flex flex-wrap gap-3 pt-1">
-          <button id="btn-load-sample" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-washi border border-borderJp hover:bg-borderJp/40 text-ink font-bold text-xs active:scale-95 transition">
-            ✨ 載入 3 筆範例資料
-          </button>
-          <button id="btn-clear-all" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-red-50 border border-red-200 hover:bg-red-100 text-red-700 font-bold text-xs active:scale-95 transition">
-            🗑️ 清空所有資料
-          </button>
+      <!-- 匯出與資料備份 -->
+      <div class="section-card">
+        <div class="section-title">
+          <div><span class="title-bar"></span><span>匯出報表與資料備份</span></div>
+        </div>
+
+        <div class="mb-3">
+          <div class="text-xs font-bold text-navy mb-1">1. 匯出 Excel CSV 檔（含 UTF-8 BOM 防亂碼）</div>
+          <p class="text-xs text-muted mb-2">完整匯出 11 欄標準明細（日期、付款方式、類別、項目、數量、日幣單價/小計/小結、台幣單價/小計/小結）加上「付款人」與「分攤明細」。</p>
+          <button type="button" id="btn-export-csv" class="btn btn-amber w-full">📥 下載 Excel CSV 記帳與分帳報表</button>
+        </div>
+
+        <div class="mb-3" style="padding-top:12px; border-top:1px solid var(--border);">
+          <div class="text-xs font-bold text-navy mb-1">2. JSON 完整備份匯出與還原</div>
+          <p class="text-xs text-muted mb-2">完整保存所有消費紀錄、匯率設定與成員名單，換手機或重整前可先備份。</p>
+          <div class="btn-grid-2">
+            <button type="button" id="btn-export-json" class="btn btn-navy">📤 匯出 JSON 備份</button>
+            <label class="btn btn-outline" style="cursor:pointer;">
+              📂 匯入 JSON 還原
+              <input type="file" id="input-import-json" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div style="padding-top:12px; border-top:1px solid var(--border);">
+          <div class="text-xs font-bold text-navy mb-1">3. 清空所有資料</div>
+          <p class="text-xs text-muted mb-2">刪除所有已儲存的記帳紀錄，重新開始記帳（建議先匯出 CSV 或 JSON 備份）。</p>
+          <button type="button" id="btn-clear-all" class="btn btn-rose-outline w-full">🗑️ 清空所有記帳資料</button>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- 底部固定導覽列 (手機單手拇指操作優化) -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-borderJp shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
-    <div class="max-w-5xl mx-auto grid grid-cols-3 h-16">
-      <button type="button" data-tab="record" class="nav-tab-btn flex flex-col items-center justify-center gap-0.5 text-kumamoto font-bold">
-        <span class="text-lg leading-none">✍️</span>
-        <span class="text-[11px]">記帳與明細</span>
+  <!-- ========================================================================
+       底部固定 3 分頁導覽列
+       ======================================================================== -->
+  <nav class="bottom-nav">
+    <div class="nav-grid">
+      <button type="button" class="nav-btn active" data-tab="records">
+        <span class="nav-icon">✍️</span>
+        <span>記帳與明細</span>
       </button>
-      <button type="button" data-tab="stats" class="nav-tab-btn flex flex-col items-center justify-center gap-0.5 text-muted font-medium hover:text-ink">
-        <span class="text-lg leading-none">📊</span>
-        <span class="text-[11px]">統計分析</span>
+      <button type="button" class="nav-btn" data-tab="settle">
+        <span class="nav-icon">⚖️</span>
+        <span>分帳與結算</span>
       </button>
-      <button type="button" data-tab="export" class="nav-tab-btn flex flex-col items-center justify-center gap-0.5 text-muted font-medium hover:text-ink">
-        <span class="text-lg leading-none">💾</span>
-        <span class="text-[11px]">匯出與管理</span>
+      <button type="button" class="nav-btn" data-tab="settings">
+        <span class="nav-icon">👥</span>
+        <span>成員與備份</span>
       </button>
     </div>
   </nav>
 
   <script>
     /**
-     * ============================================================================
-     * 熊本旅遊記帳手帳 (Kumamoto Expense Tracker) 核心邏輯
-     * 支援完全離線運作、localStorage 自動同步、11 欄結構還原與 CSV/JSON 匯出
-     * ============================================================================
+     * ==========================================================================
+     * 熊本旅遊記帳與分帳手帳 - 核心狀態與演算引擎 (2027/1/31–2/5 熊本・別府自駕行)
+     * ==========================================================================
      */
+    const DEFAULT_MEMBERS = ['Ann', 'Jash', 'Pie', 'Wei', '奶奶'];
+    const LEGACY_CHILD_NAMES = ['彎彎', '肉肉', '妞妞'];
 
-    // --- 常數與預設選項設定 ---
     const STORAGE_KEYS = {
-      RECORDS: 'kumamoto_expense_records_v1',
-      RATE: 'kumamoto_expense_rate_v1'
+      RECORDS: 'kumamoto_2027_records_v3',
+      MEMBERS: 'kumamoto_2027_members_v3',
+      RATE: 'kumamoto_2027_rate_v3',
+      LAST_PAYER: 'kumamoto_2027_last_payer_v3'
     };
 
-    const PAYMENT_OPTIONS = [
-      '刷卡 - 日幣',
-      '現金 - 日幣',
-      'ICOCA/Suica',
-      'PayPay/行動支付',
-      '刷卡 - 台幣',
-      '現金 - 台幣',
-      '折抵/退款'
+    // 偵測舊版儲存鍵值（相容升級用）
+    const LEGACY_STORAGE_KEYS = [
+      'kumamoto_split_roster_v2',
+      'kumamoto_2027_members_v3'
     ];
 
-    const CATEGORY_OPTIONS = [
+    const PAYMENT_METHODS = [
+      { label: '刷卡 - 日幣', currency: 'JPY' },
+      { label: '刷卡 - 台幣', currency: 'TWD' },
+      { label: '現金 - 日幣', currency: 'JPY' },
+      { label: '現金 - 台幣', currency: 'TWD' },
+      { label: '交通卡 (ICOCA/Suica)', currency: 'JPY' },
+      { label: 'PayPay/行動支付', currency: 'JPY' },
+      { label: '折抵/退款', currency: 'JPY' }
+    ];
+
+    const CATEGORIES = [
       '吃喝',
-      '租車/油資/過路費',
-      '交通/車資',
       '藥妝/日用品',
       '伴手禮/紀念品',
+      '租車/油資/過路費',
+      '交通/車資',
       '門票/體驗',
       '住宿',
       '機票',
@@ -583,1070 +1218,441 @@
       '其他'
     ];
 
-    // 行程快捷日期按鈕設定 (含「今天」與 1/31~2/5 Day1~Day6)
-    const TRIP_DAYS = [
-      { label: '1/31 Day1', dateSuffix: '-01-31' },
-      { label: '2/1 Day2', dateSuffix: '-02-01' },
-      { label: '2/2 Day3', dateSuffix: '-02-02' },
-      { label: '2/3 Day4', dateSuffix: '-02-03' },
-      { label: '2/4 Day5', dateSuffix: '-02-04' },
-      { label: '2/5 Day6', dateSuffix: '-02-05' }
-    ];
-
-    // --- 應用程式狀態 ---
-    let state = {
+    let app = {
       rate: 0.215,
+      members: [...DEFAULT_MEMBERS],
       records: [],
-      formType: 'local', // 'local' (JPY) | 'pre' (TWD)
-      selectedPayment: '刷卡 - 日幣',
-      selectedCategory: '吃喝',
-      viewMode: 'card', // 'card' | 'table'
-      filterScope: 'all', // 'all' | 'pre' | 'local'
+      // 表單狀態
+      currency: 'JPY', // 'JPY' | 'TWD' (由付款方式決定，也可透過行前快捷鍵切換為台幣)
+      payment: '刷卡 - 日幣',
+      category: '吃喝',
+      payer: 'Ann',
+      splitMode: 'equal', // 'equal' | 'exact'
+      equalSelected: [...DEFAULT_MEMBERS],
+      exactAmounts: {},
+      // 檢視與篩選狀態
+      activeTab: 'records',
+      ledgerView: 'cards', // 'cards' | 'table'
+      settleMode: 'person', // 'person' | 'family'
+      filterDate: 'all',
+      filterPayer: 'all',
       filterCategory: 'all',
-      filterPayment: 'all',
-      filterSearch: ''
+      lastLineSummaryText: ''
     };
 
-    // --- 工具函式 ---
-    function getTodayISO() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+    // --- 基礎工具 ---
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function formatNumber(num) {
-      if (num === null || num === undefined || isNaN(num)) return '0';
-      return Math.round(num).toLocaleString('zh-TW');
+    function fmtJPY(val) {
+      if (val === null || val === undefined || isNaN(val)) return '-';
+      const n = Math.round(val * 10) / 10;
+      return (n < 0 ? '-¥' : '¥') + Math.abs(n).toLocaleString('zh-TW');
     }
 
-    function formatJPY(num) {
-      if (num === null || num === undefined || isNaN(num)) return '-';
-      const rounded = Math.round(num * 10) / 10;
-      const prefix = rounded < 0 ? '-¥' : '¥';
-      return prefix + Math.abs(rounded).toLocaleString('zh-TW');
+    function fmtTWD(val) {
+      if (val === null || val === undefined || isNaN(val)) return '-';
+      const n = Math.round(val);
+      return (n < 0 ? '-NT$' : 'NT$') + Math.abs(n).toLocaleString('zh-TW');
     }
 
-    function formatTWD(num) {
-      if (num === null || num === undefined || isNaN(num)) return '-';
-      const rounded = Math.round(num);
-      const prefix = rounded < 0 ? '-NT$' : 'NT$';
-      return prefix + Math.abs(rounded).toLocaleString('zh-TW');
-    }
-
-    function escapeHTML(str) {
-      return String(str)
+    function esc(str) {
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/"/g, '&quot;');
     }
 
-    // Toast 通知
     let toastTimer = null;
-    function showToast(msg, icon = '✓') {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      document.getElementById('toast-icon').textContent = icon;
-      toast.classList.remove('opacity-0', '-translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', '-translate-y-2');
-      }, 2400);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
-    // 自訂確認對話框 (Promise 封裝，取代 window.confirm)
-    function showConfirm(title, desc) {
+    function askConfirm(title, desc) {
       return new Promise((resolve) => {
         const modal = document.getElementById('confirm-modal');
         document.getElementById('confirm-title').textContent = title;
         document.getElementById('confirm-desc').textContent = desc;
         modal.classList.remove('hidden');
-        modal.classList.add('flex');
 
-        const cleanup = (result) => {
+        const done = (ans) => {
           modal.classList.add('hidden');
-          modal.classList.remove('flex');
           document.getElementById('confirm-ok').onclick = null;
           document.getElementById('confirm-cancel').onclick = null;
-          resolve(result);
+          resolve(ans);
         };
-
-        document.getElementById('confirm-ok').onclick = () => cleanup(true);
-        document.getElementById('confirm-cancel').onclick = () => cleanup(false);
+        document.getElementById('confirm-ok').onclick = () => done(true);
+        document.getElementById('confirm-cancel').onclick = () => done(false);
       });
     }
 
-    // --- 計算單筆紀錄的 11 欄衍生數值 ---
-    function computeRecordMetrics(rec) {
-      const qty = Number(rec.qty) || 1;
-      const unitPrice = Number(rec.unitPrice) || 0;
-      const rate = state.rate;
-
-      if (rec.type === 'pre') {
-        // 行前台幣支出：無日幣金額
-        const twdSubtotal = Math.round(qty * unitPrice);
-        const twdSummary = rec.twdSummary !== null && rec.twdSummary !== '' ? Number(rec.twdSummary) : null;
-        // 若有填台幣小結則採計小結，否則採計台幣小計
-        const effectiveTwd = twdSummary !== null ? twdSummary : twdSubtotal;
-        return {
-          jpyUnit: null,
-          jpySubtotal: null,
-          jpySummary: null,
-          twdUnit: unitPrice,
-          twdSubtotal,
-          twdSummary,
-          effectiveTwd
-        };
-      } else {
-        // 日本當地支出 (JPY)
-        const jpyUnit = unitPrice;
-        const jpySubtotal = qty * jpyUnit;
-        const jpySummary = rec.jpySummary !== null && rec.jpySummary !== '' ? Number(rec.jpySummary) : null;
-        const twdUnit = Math.round(jpyUnit * rate);
-        const twdSubtotal = Math.round(jpySubtotal * rate);
-        const twdSummary = rec.twdSummary !== null && rec.twdSummary !== '' ? Number(rec.twdSummary) : null;
-        const effectiveTwd = twdSummary !== null ? twdSummary : twdSubtotal;
-        return {
-          jpyUnit,
-          jpySubtotal,
-          jpySummary,
-          twdUnit,
-          twdSubtotal,
-          twdSummary,
-          effectiveTwd
-        };
-      }
-    }
-
-    // --- 資料儲存與讀取 ---
-    function loadFromStorage() {
+    // --- 讀取與自動遷移 localStorage（偵測並清除彎彎、肉肉、妞妞） ---
+    function loadState() {
       try {
-        const savedRate = localStorage.getItem(STORAGE_KEYS.RATE);
+        const savedRate = localStorage.getItem(STORAGE_KEYS.RATE) || localStorage.getItem('kumamoto_split_rate_v2');
         if (savedRate && !isNaN(parseFloat(savedRate))) {
-          state.rate = parseFloat(savedRate);
+          app.rate = parseFloat(savedRate);
         }
-        const savedRecords = localStorage.getItem(STORAGE_KEYS.RECORDS);
-        if (savedRecords) {
-          const parsed = JSON.parse(savedRecords);
-          if (Array.isArray(parsed)) {
-            state.records = parsed;
+
+        // 檢查新舊成員名單是否含有孩童名稱
+        let needsMemberReset = false;
+        for (const k of LEGACY_STORAGE_KEYS) {
+          const raw = localStorage.getItem(k);
+          if (raw && LEGACY_CHILD_NAMES.some(child => raw.includes(child))) {
+            needsMemberReset = true;
+            localStorage.removeItem(k);
           }
         }
-      } catch (err) {
-        console.error('讀取本機資料失敗:', err);
+
+        const savedMembersRaw = localStorage.getItem(STORAGE_KEYS.MEMBERS);
+        if (!needsMemberReset && savedMembersRaw) {
+          const parsed = JSON.parse(savedMembersRaw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const hasChild = parsed.some(m => {
+              const name = typeof m === 'string' ? m : (m && m.name ? m.name : '');
+              return LEGACY_CHILD_NAMES.includes(name);
+            });
+            if (hasChild) {
+              app.members = [...DEFAULT_MEMBERS];
+            } else {
+              app.members = parsed.map(m => (typeof m === 'string' ? m : m.name)).filter(Boolean);
+            }
+          } else {
+            app.members = [...DEFAULT_MEMBERS];
+          }
+        } else {
+          app.members = [...DEFAULT_MEMBERS];
+        }
+
+        const savedRecordsRaw = localStorage.getItem(STORAGE_KEYS.RECORDS);
+        if (savedRecordsRaw) {
+          const parsedRecs = JSON.parse(savedRecordsRaw);
+          if (Array.isArray(parsedRecs)) app.records = parsedRecs;
+        }
+
+        const lastPayer = localStorage.getItem(STORAGE_KEYS.LAST_PAYER);
+        app.payer = (lastPayer && app.members.includes(lastPayer)) ? lastPayer : app.members[0];
+        app.equalSelected = [...app.members];
+
+        // 立即回寫乾淨的預設名單確保生效
+        saveState();
+      } catch (e) {
+        app.members = [...DEFAULT_MEMBERS];
+        app.payer = 'Ann';
+        app.equalSelected = [...DEFAULT_MEMBERS];
       }
     }
 
-    function saveToStorage() {
+    function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEYS.RATE, String(state.rate));
-        localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(state.records));
-      } catch (err) {
-        console.error('儲存本機資料失敗:', err);
-        showToast('儲存失敗，請檢查瀏覽器空間', '⚠️');
+        localStorage.setItem(STORAGE_KEYS.RATE, String(app.rate));
+        localStorage.setItem(STORAGE_KEYS.MEMBERS, JSON.stringify(app.members));
+        localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(app.records));
+        localStorage.setItem(STORAGE_KEYS.LAST_PAYER, app.payer);
+      } catch (e) {
+        toast('⚠️ 瀏覽器儲存空間已滿');
       }
     }
 
-    // --- 初始化 UI 元件 ---
-    function initFormControls() {
-      // 1. 匯率輸入框
+    // --- 核心計算：11 欄金額與分攤額 ---
+    function isRecordTwdBase(rec) {
+      return rec.currency === 'TWD' || (rec.payment && rec.payment.includes('台幣'));
+    }
+
+    function evaluateRecord(rec) {
+      const qty = Number(rec.qty) || 1;
+      const unitPrice = Number(rec.unitPrice) || 0;
+      const rate = app.rate;
+      const isTwd = isRecordTwdBase(rec);
+
+      let jpyUnit = null;
+      let jpySub = null;
+      let jpySummary = (rec.jpySummary !== null && rec.jpySummary !== '' && rec.jpySummary !== undefined) ? Number(rec.jpySummary) : null;
+      let twdUnit = 0;
+      let twdSub = 0;
+      let twdSummary = (rec.twdSummary !== null && rec.twdSummary !== '' && rec.twdSummary !== undefined) ? Number(rec.twdSummary) : null;
+
+      if (isTwd) {
+        twdUnit = unitPrice;
+        twdSub = Math.round(qty * unitPrice);
+      } else {
+        jpyUnit = unitPrice;
+        jpySub = qty * unitPrice;
+        twdUnit = Math.round(jpyUnit * rate);
+        twdSub = Math.round(jpySub * rate);
+      }
+
+      // 實付台幣採計順序：台幣小結 > 日幣小結換算 > 台幣小計
+      let effectiveTwd = twdSub;
+      if (twdSummary !== null) {
+        effectiveTwd = twdSummary;
+      } else if (!isTwd && jpySummary !== null) {
+        effectiveTwd = Math.round(jpySummary * rate);
+      }
+
+      // 計算每個成員的台幣應分攤額
+      const sharesTwd = {};
+      const mode = rec.splitMode || 'equal';
+
+      if (mode === 'exact' && rec.exactAmounts) {
+        const entries = Object.entries(rec.exactAmounts).filter(([, v]) => Number(v) !== 0);
+        const rawSum = entries.reduce((acc, [, v]) => acc + Number(v), 0);
+        if (entries.length > 0 && rawSum !== 0) {
+          let allocated = 0;
+          entries.forEach(([memberName, rawVal], idx) => {
+            if (idx === entries.length - 1) {
+              sharesTwd[memberName] = Math.round(effectiveTwd - allocated);
+            } else {
+              const part = Math.round(effectiveTwd * (Number(rawVal) / rawSum));
+              sharesTwd[memberName] = part;
+              allocated += part;
+            }
+          });
+        } else {
+          sharesTwd[rec.payer || app.members[0]] = effectiveTwd;
+        }
+      } else {
+        const targets = (Array.isArray(rec.equalSelected) && rec.equalSelected.length > 0)
+          ? rec.equalSelected
+          : [...app.members];
+        const count = targets.length;
+        const baseShare = Math.floor(effectiveTwd / count);
+        let remainder = effectiveTwd - baseShare * count;
+        targets.forEach((memberName) => {
+          const extra = remainder > 0 ? 1 : (remainder < 0 ? -1 : 0);
+          if (remainder > 0) remainder--;
+          if (remainder < 0) remainder++;
+          sharesTwd[memberName] = baseShare + extra;
+        });
+      }
+
+      return {
+        isTwd,
+        jpyUnit,
+        jpySub,
+        jpySummary,
+        twdUnit,
+        twdSub,
+        twdSummary,
+        effectiveTwd,
+        sharesTwd
+      };
+    }
+
+    // --- 初始化控制項 ---
+    function initControls() {
+      // 匯率輸入
       const rateInput = document.getElementById('rate-input');
-      rateInput.value = state.rate;
+      rateInput.value = app.rate;
       rateInput.addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value);
-        if (!isNaN(val) && val > 0) {
-          state.rate = val;
-          saveToStorage();
-          updateFormPreview();
+        const v = parseFloat(e.target.value);
+        if (!isNaN(v) && v > 0) {
+          app.rate = v;
+          saveState();
+          updateLiveCalc();
           renderAll();
         }
       });
 
-      // 2. 日期預設今天 + 快捷按鈕
+      // 日期與 2027/1/31-2/5 行程快捷鍵
       const dateInput = document.getElementById('input-date');
-      const today = getTodayISO();
+      const today = getTodayStr();
       dateInput.value = today;
 
-      const quickDatesContainer = document.getElementById('quick-dates');
-      const currentYear = new Date().getFullYear();
-      const quickList = [
-        { label: '今天', date: today },
-        ...TRIP_DAYS.map(d => ({ label: d.label, date: `${currentYear}${d.dateSuffix}` }))
+      const presets = [
+        { label: '今天', date: today, setTwd: false },
+        { label: '行前', date: today, setTwd: true },
+        { label: '1/31 Day1', date: '2027-01-31', setTwd: false },
+        { label: '2/1 Day2', date: '2027-02-01', setTwd: false },
+        { label: '2/2 Day3', date: '2027-02-02', setTwd: false },
+        { label: '2/3 Day4', date: '2027-02-03', setTwd: false },
+        { label: '2/4 Day5', date: '2027-02-04', setTwd: false },
+        { label: '2/5 Day6', date: '2027-02-05', setTwd: false }
       ];
 
-      quickDatesContainer.innerHTML = quickList.map(item => `
-        <button
-          type="button"
-          data-qdate="${item.date}"
-          class="qdate-btn shrink-0 px-2.5 py-1.5 rounded-lg border border-borderJp bg-washi hover:bg-kumamoto-light hover:border-kumamoto/40 text-xs font-medium text-ink transition"
-        >
-          ${item.label}
-        </button>
+      const presetsBox = document.getElementById('date-presets');
+      presetsBox.innerHTML = presets.map((p, i) => `
+        <button type="button" class="chip" data-pidx="${i}">${p.label}</button>
       `).join('');
 
-      quickDatesContainer.addEventListener('click', (e) => {
-        const btn = e.target.closest('.qdate-btn');
+      presetsBox.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip');
         if (!btn) return;
-        dateInput.value = btn.dataset.qdate;
-        showToast(`已選取日期：${btn.dataset.qdate}`, '📅');
+        const p = presets[Number(btn.dataset.pidx)];
+        dateInput.value = p.date;
+        if (p.setTwd) {
+          selectPayment('刷卡 - 台幣');
+        } else if (app.currency === 'TWD') {
+          selectPayment('刷卡 - 日幣');
+        }
+        toast(`已選取：${p.label}`);
       });
 
-      // 3. 付款方式 Chips & 篩選下拉選單
-      const paymentContainer = document.getElementById('payment-chips');
-      const filterPayment = document.getElementById('filter-payment');
-      paymentContainer.innerHTML = PAYMENT_OPTIONS.map(opt => `
-        <button
-          type="button"
-          data-val="${opt}"
-          class="pay-chip px-3 py-1.5 rounded-xl border text-xs font-medium transition ${
-            opt === state.selectedPayment
-              ? 'bg-indigoJp text-white border-indigoJp font-bold shadow-xs'
-              : 'bg-washi text-ink border-borderJp hover:bg-borderJp/40'
-          }"
-        >
-          ${opt}
-        </button>
+      // 付款方式大按鈕
+      const payBox = document.getElementById('payment-chips');
+      payBox.innerHTML = PAYMENT_METHODS.map(pm => `
+        <button type="button" class="chip ${pm.label === app.payment ? 'active-navy' : ''}" data-pm="${pm.label}">${pm.label}</button>
       `).join('');
-
-      PAYMENT_OPTIONS.forEach(opt => {
-        const optionEl = document.createElement('option');
-        optionEl.value = opt;
-        optionEl.textContent = opt;
-        filterPayment.appendChild(optionEl);
-      });
-
-      paymentContainer.addEventListener('click', (e) => {
-        const btn = e.target.closest('.pay-chip');
+      payBox.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip');
         if (!btn) return;
-        selectPaymentChip(btn.dataset.val);
+        selectPayment(btn.dataset.pm);
       });
 
-      // 4. 類別 Chips & 篩選下拉選單
-      const categoryContainer = document.getElementById('category-chips');
-      const filterCategory = document.getElementById('filter-category');
-      categoryContainer.innerHTML = CATEGORY_OPTIONS.map(opt => `
-        <button
-          type="button"
-          data-val="${opt}"
-          class="cat-chip px-3 py-1.5 rounded-xl border text-xs font-medium transition ${
-            opt === state.selectedCategory
-              ? 'bg-kumamoto text-white border-kumamoto font-bold shadow-xs'
-              : 'bg-washi text-ink border-borderJp hover:bg-borderJp/40'
-          }"
-        >
-          ${opt}
-        </button>
+      // 類別大按鈕 & 篩選器
+      const catBox = document.getElementById('category-chips');
+      const filterCat = document.getElementById('filter-category');
+      catBox.innerHTML = CATEGORIES.map(c => `
+        <button type="button" class="chip ${c === app.category ? 'active-amber' : ''}" data-cat="${c}">${c}</button>
       `).join('');
-
-      CATEGORY_OPTIONS.forEach(opt => {
-        const optionEl = document.createElement('option');
-        optionEl.value = opt;
-        optionEl.textContent = opt;
-        filterCategory.appendChild(optionEl);
+      CATEGORIES.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        filterCat.appendChild(opt);
       });
-
-      categoryContainer.addEventListener('click', (e) => {
-        const btn = e.target.closest('.cat-chip');
+      catBox.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip');
         if (!btn) return;
-        selectCategoryChip(btn.dataset.val);
+        selectCategory(btn.dataset.cat);
       });
 
-      // 5. 支出類型切換 (當地 JPY vs 行前 TWD)
-      document.querySelectorAll('.type-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          setFormType(btn.dataset.type);
-        });
-      });
-
-      // 6. 數量步進器
+      // 數量加減與單價即時換算
       const qtyInput = document.getElementById('input-qty');
       document.getElementById('qty-minus').addEventListener('click', () => {
-        const cur = parseInt(qtyInput.value, 10) || 1;
-        if (cur > 1) {
-          qtyInput.value = cur - 1;
-          updateFormPreview();
+        const v = parseInt(qtyInput.value, 10) || 1;
+        if (v > 1) {
+          qtyInput.value = v - 1;
+          updateLiveCalc();
         }
       });
       document.getElementById('qty-plus').addEventListener('click', () => {
-        const cur = parseInt(qtyInput.value, 10) || 1;
-        qtyInput.value = cur + 1;
-        updateFormPreview();
+        const v = parseInt(qtyInput.value, 10) || 1;
+        qtyInput.value = v + 1;
+        updateLiveCalc();
       });
-      qtyInput.addEventListener('input', updateFormPreview);
-      document.getElementById('input-price').addEventListener('input', updateFormPreview);
-      document.getElementById('input-twd-summary').addEventListener('input', updateFormPreview);
+      qtyInput.addEventListener('input', updateLiveCalc);
+      document.getElementById('input-price').addEventListener('input', updateLiveCalc);
+      document.getElementById('input-jpy-summary').addEventListener('input', updateLiveCalc);
+      document.getElementById('input-twd-summary').addEventListener('input', updateLiveCalc);
 
-      // 7. 收據小結摺疊/展開
-      const toggleBox = document.getElementById('toggle-subtotal-box');
-      const boxContent = document.getElementById('subtotal-box-content');
-      const arrow = document.getElementById('subtotal-arrow');
-      toggleBox.addEventListener('click', () => {
-        const isHidden = boxContent.classList.contains('hidden');
-        boxContent.classList.toggle('hidden');
-        arrow.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      // 分攤方式切換 (均分 vs 自訂金額)
+      document.querySelectorAll('[data-splitmode]').forEach(btn => {
+        btn.addEventListener('click', () => setSplitMode(btn.dataset.splitmode));
       });
 
-      // 8. 表單送出（「儲存此筆」與「儲存並續記同張收據」）
+      // 均分快捷群組按鈕
+      document.querySelectorAll('[data-quickgroup]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const g = btn.dataset.quickgroup;
+          if (g === 'all') {
+            app.equalSelected = [...app.members];
+          } else if (g === 'ann_jash') {
+            const pair = ['Ann', 'Jash'].filter(n => app.members.includes(n));
+            app.equalSelected = pair.length > 0 ? pair : [app.payer];
+          } else if (g === 'pie_wei') {
+            const pair = ['Pie', 'Wei'].filter(n => app.members.includes(n));
+            app.equalSelected = pair.length > 0 ? pair : [app.payer];
+          } else if (g === 'payer_only') {
+            app.equalSelected = [app.payer];
+          }
+          renderSplitControls();
+        });
+      });
+
+      // 自訂金額：剩餘自動填入
+      document.getElementById('btn-fill-remaining').addEventListener('click', () => {
+        const total = getFormBaseTotal();
+        let used = 0;
+        app.members.forEach(m => {
+          used += Number(app.exactAmounts[m]) || 0;
+        });
+        const rem = Math.round((total - used) * 10) / 10;
+        const emptyMember = app.members.find(m => !app.exactAmounts[m] || Number(app.exactAmounts[m]) === 0);
+        const target = emptyMember || app.payer;
+        app.exactAmounts[target] = (Number(app.exactAmounts[target]) || 0) + rem;
+        renderSplitControls();
+      });
+
+      // 收據小結摺疊
+      document.getElementById('btn-toggle-reconcile').addEventListener('click', () => {
+        const body = document.getElementById('reconcile-body');
+        const arrow = document.getElementById('reconcile-arrow');
+        const hidden = body.classList.contains('hidden');
+        body.classList.toggle('hidden');
+        arrow.textContent = hidden ? '▲' : '▼';
+      });
+
+      // 表單送出 (儲存此筆 / 儲存並續記同張收據)
       document.getElementById('expense-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        handleFormSubmit(false);
+        submitExpense(false);
       });
 
       document.getElementById('btn-save-continue').addEventListener('click', () => {
         const form = document.getElementById('expense-form');
         if (form.reportValidity()) {
-          handleFormSubmit(true);
+          submitExpense(true);
         }
       });
 
-      document.getElementById('btn-cancel-edit').addEventListener('click', resetFormToCreateMode);
-    }
+      document.getElementById('btn-cancel-edit').addEventListener('click', cancelEditMode);
 
-    function selectPaymentChip(val) {
-      state.selectedPayment = val;
-      document.querySelectorAll('.pay-chip').forEach(btn => {
-        const active = btn.dataset.val === val;
-        btn.className = `pay-chip px-3 py-1.5 rounded-xl border text-xs transition ${
-          active
-            ? 'bg-indigoJp text-white border-indigoJp font-bold shadow-xs'
-            : 'bg-washi text-ink border-borderJp font-medium hover:bg-borderJp/40'
-        }`;
-      });
-    }
-
-    function selectCategoryChip(val) {
-      state.selectedCategory = val;
-      document.querySelectorAll('.cat-chip').forEach(btn => {
-        const active = btn.dataset.val === val;
-        btn.className = `cat-chip px-3 py-1.5 rounded-xl border text-xs transition ${
-          active
-            ? 'bg-kumamoto text-white border-kumamoto font-bold shadow-xs'
-            : 'bg-washi text-ink border-borderJp font-medium hover:bg-borderJp/40'
-        }`;
-      });
-    }
-
-    function setFormType(type) {
-      state.formType = type;
-      document.querySelectorAll('.type-btn').forEach(btn => {
-        const active = btn.dataset.type === type;
-        if (active) {
-          btn.className = `type-btn py-2.5 px-3 rounded-lg text-sm font-bold transition shadow-xs text-white ${
-            type === 'local' ? 'bg-kumamoto' : 'bg-indigoJp'
-          }`;
-        } else {
-          btn.className = 'type-btn py-2.5 px-3 rounded-lg text-sm font-medium text-muted hover:text-ink transition';
-        }
-      });
-
-      const labelPrice = document.getElementById('label-price');
-      const wrapJpySummary = document.getElementById('wrap-jpy-summary');
-
-      if (type === 'local') {
-        labelPrice.textContent = '日幣單價 (¥)';
-        wrapJpySummary.classList.remove('hidden');
-        if (state.selectedPayment === '刷卡 - 台幣' || state.selectedPayment === '現金 - 台幣') {
-          selectPaymentChip('刷卡 - 日幣');
-        }
-      } else {
-        labelPrice.textContent = '台幣單價 (NT$)';
-        wrapJpySummary.classList.add('hidden');
-        document.getElementById('input-jpy-summary').value = '';
-        if (state.selectedPayment === '刷卡 - 日幣' || state.selectedPayment === '現金 - 日幣') {
-          selectPaymentChip('刷卡 - 台幣');
-        }
-      }
-      updateFormPreview();
-    }
-
-    function updateFormPreview() {
-      const qty = Number(document.getElementById('input-qty').value) || 0;
-      const price = Number(document.getElementById('input-price').value) || 0;
-      const twdSummaryRaw = document.getElementById('input-twd-summary').value;
-      const previewJpy = document.getElementById('preview-jpy');
-      const previewTwd = document.getElementById('preview-twd');
-
-      if (state.formType === 'pre') {
-        const twdSub = Math.round(qty * price);
-        const displayTwd = twdSummaryRaw !== '' ? Number(twdSummaryRaw) : twdSub;
-        previewJpy.textContent = '日幣小計：-（行前台幣）';
-        previewTwd.textContent = `台幣金額：${formatTWD(displayTwd)}`;
-      } else {
-        const jpySub = qty * price;
-        const twdEst = Math.round(jpySub * state.rate);
-        const displayTwd = twdSummaryRaw !== '' ? Number(twdSummaryRaw) : twdEst;
-        previewJpy.textContent = `日幣小計：${formatJPY(jpySub)}`;
-        previewTwd.textContent = `台幣金額：${formatTWD(displayTwd)}${twdSummaryRaw !== '' ? ' (採小結)' : ''}`;
-      }
-    }
-
-    function handleFormSubmit(keepReceiptContext) {
-      const editId = document.getElementById('edit-id').value;
-      const date = document.getElementById('input-date').value || getTodayISO();
-      const item = document.getElementById('input-item').value.trim();
-      const qty = Number(document.getElementById('input-qty').value) || 1;
-      const unitPrice = Number(document.getElementById('input-price').value);
-      const jpySummaryVal = document.getElementById('input-jpy-summary').value.trim();
-      const twdSummaryVal = document.getElementById('input-twd-summary').value.trim();
-
-      if (!item || isNaN(unitPrice)) {
-        showToast('請完整填寫項目名稱與單價', '⚠️');
-        return;
-      }
-
-      const recordObj = {
-        id: editId || `rec_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        type: state.formType,
-        date,
-        payment: state.selectedPayment,
-        category: state.selectedCategory,
-        item,
-        qty,
-        unitPrice,
-        jpySummary: state.formType === 'local' && jpySummaryVal !== '' ? Number(jpySummaryVal) : null,
-        twdSummary: twdSummaryVal !== '' ? Number(twdSummaryVal) : null,
-        updatedAt: Date.now()
-      };
-
-      if (editId) {
-        const idx = state.records.findIndex(r => r.id === editId);
-        if (idx !== -1) {
-          state.records[idx] = recordObj;
-        }
-        showToast('已更新消費紀錄');
-        resetFormToCreateMode();
-      } else {
-        state.records.push(recordObj);
-        if (keepReceiptContext) {
-          // 保留日期、付款方式、類別，僅清空項目、數量重設 1、單價與小結清空，方便連續輸入同張收據
-          document.getElementById('input-item').value = '';
-          document.getElementById('input-qty').value = '1';
-          document.getElementById('input-price').value = '';
-          document.getElementById('input-jpy-summary').value = '';
-          document.getElementById('input-twd-summary').value = '';
-          updateFormPreview();
-          document.getElementById('input-item').focus();
-          showToast('已儲存！請繼續輸入同張收據下一項', '🧾');
-        } else {
-          document.getElementById('input-item').value = '';
-          document.getElementById('input-qty').value = '1';
-          document.getElementById('input-price').value = '';
-          document.getElementById('input-jpy-summary').value = '';
-          document.getElementById('input-twd-summary').value = '';
-          updateFormPreview();
-          showToast('已成功記帳');
-        }
-      }
-
-      saveToStorage();
-      renderAll();
-    }
-
-    function startEditRecord(id) {
-      const rec = state.records.find(r => r.id === id);
-      if (!rec) return;
-
-      document.getElementById('edit-id').value = rec.id;
-      document.getElementById('form-heading').innerHTML = `
-        <span class="w-2 h-5 rounded-full bg-indigoJp inline-block"></span>
-        <span>編輯消費紀錄</span>
-      `;
-      document.getElementById('btn-submit-text').textContent = '儲存修改';
-      document.getElementById('btn-cancel-edit').classList.remove('hidden');
-      document.getElementById('btn-save-continue').classList.add('hidden');
-
-      setFormType(rec.type);
-      document.getElementById('input-date').value = rec.date;
-      selectPaymentChip(rec.payment);
-      selectCategoryChip(rec.category);
-      document.getElementById('input-item').value = rec.item;
-      document.getElementById('input-qty').value = rec.qty;
-      document.getElementById('input-price').value = rec.unitPrice;
-      document.getElementById('input-jpy-summary').value = rec.jpySummary !== null ? rec.jpySummary : '';
-      document.getElementById('input-twd-summary').value = rec.twdSummary !== null ? rec.twdSummary : '';
-
-      // 若有小結數值，自動展開小結區塊
-      if (rec.jpySummary !== null || rec.twdSummary !== null) {
-        document.getElementById('subtotal-box-content').classList.remove('hidden');
-        document.getElementById('subtotal-arrow').style.transform = 'rotate(180deg)';
-      }
-
-      updateFormPreview();
-      // 切換到記帳分頁並捲動至頂部表單
-      switchTab('record');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function resetFormToCreateMode() {
-      document.getElementById('edit-id').value = '';
-      document.getElementById('form-heading').innerHTML = `
-        <span class="w-2 h-5 rounded-full bg-kumamoto inline-block"></span>
-        <span>新增消費紀錄</span>
-      `;
-      document.getElementById('btn-submit-text').textContent = '儲存此筆';
-      document.getElementById('btn-cancel-edit').classList.add('hidden');
-      document.getElementById('btn-save-continue').classList.remove('hidden');
-
-      document.getElementById('input-item').value = '';
-      document.getElementById('input-qty').value = '1';
-      document.getElementById('input-price').value = '';
-      document.getElementById('input-jpy-summary').value = '';
-      document.getElementById('input-twd-summary').value = '';
-      updateFormPreview();
-    }
-
-    async function deleteRecord(id) {
-      const rec = state.records.find(r => r.id === id);
-      if (!rec) return;
-      const ok = await showConfirm('刪除消費紀錄', `確定要刪除「${rec.item}」嗎？此操作無法復原。`);
-      if (!ok) return;
-
-      state.records = state.records.filter(r => r.id !== id);
-      if (document.getElementById('edit-id').value === id) {
-        resetFormToCreateMode();
-      }
-      saveToStorage();
-      renderAll();
-      showToast('已刪除該筆紀錄', '🗑️');
-    }
-
-    // --- 篩選與排序邏輯 ---
-    function getSortedRecords(recordsList) {
-      // 排序邏輯：行前支出 (pre) 優先顯示於上方，其次依日期正序、建立順序
-      return [...recordsList].sort((a, b) => {
-        if (a.type !== b.type) {
-          return a.type === 'pre' ? -1 : 1;
-        }
-        if (a.date !== b.date) {
-          return a.date.localeCompare(b.date);
-        }
-        return (a.updatedAt || 0) - (b.updatedAt || 0);
-      });
-    }
-
-    function getFilteredRecords() {
-      const sorted = getSortedRecords(state.records);
-      return sorted.filter(rec => {
-        if (state.filterScope !== 'all' && rec.type !== state.filterScope) return false;
-        if (state.filterCategory !== 'all' && rec.category !== state.filterCategory) return false;
-        if (state.filterPayment !== 'all' && rec.payment !== state.filterPayment) return false;
-        if (state.filterSearch) {
-          const kw = state.filterSearch.toLowerCase();
-          const matchItem = rec.item.toLowerCase().includes(kw);
-          const matchCat = rec.category.toLowerCase().includes(kw);
-          const matchPay = rec.payment.toLowerCase().includes(kw);
-          if (!matchItem && !matchCat && !matchPay) return false;
-        }
-        return true;
-      });
-    }
-
-    // --- 渲染儀表板、列表、表格與統計 ---
-    function renderDashboard() {
-      let preTwdTotal = 0;
-      let localJpyTotal = 0;
-      let localTwdEstTotal = 0;
-      let grandEffectiveTwdTotal = 0;
-
-      state.records.forEach(rec => {
-        const m = computeRecordMetrics(rec);
-        if (rec.type === 'pre') {
-          preTwdTotal += m.twdSubtotal;
-        } else {
-          localJpyTotal += (m.jpySubtotal || 0);
-          localTwdEstTotal += m.twdSubtotal;
-        }
-        grandEffectiveTwdTotal += m.effectiveTwd;
-      });
-
-      document.getElementById('stat-pre-twd').textContent = formatTWD(preTwdTotal);
-      document.getElementById('stat-local-jpy').textContent = formatJPY(localJpyTotal);
-      document.getElementById('stat-local-twd-est').textContent = formatTWD(localTwdEstTotal);
-      document.getElementById('stat-grand-twd').textContent = formatTWD(grandEffectiveTwdTotal);
-    }
-
-    function renderCardView(filtered) {
-      const container = document.getElementById('view-card-container');
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-10 px-4 bg-washi/60 rounded-2xl border border-dashed border-borderJp">
-            <p class="text-sm font-bold text-muted mb-1">目前尚無符合條件的記帳資料</p>
-            <p class="text-xs text-muted/80">請於上方輸入消費，或至「匯出與管理」分頁載入範例資料測試</p>
-          </div>
-        `;
-        return;
-      }
-
-      // 依「行前支出」與「日期」分組
-      const groups = [];
-      const groupMap = new Map();
-
-      filtered.forEach(rec => {
-        const groupKey = rec.type === 'pre' ? 'PRE_TRIP' : `LOCAL_${rec.date}`;
-        const groupTitle = rec.type === 'pre'
-          ? '🇹🇼 行前支出區（機票 / 住宿 / 保險 / eSIM）'
-          : `🇯🇵 ${rec.date} 當地支出`;
-
-        if (!groupMap.has(groupKey)) {
-          const g = { key: groupKey, title: groupTitle, type: rec.type, items: [], groupTwdSum: 0, groupJpySum: 0 };
-          groupMap.set(groupKey, g);
-          groups.push(g);
-        }
-        const m = computeRecordMetrics(rec);
-        const g = groupMap.get(groupKey);
-        g.items.push({ rec, m });
-        g.groupTwdSum += m.effectiveTwd;
-        if (m.jpySubtotal !== null) g.groupJpySum += m.jpySubtotal;
-      });
-
-      container.innerHTML = groups.map(g => {
-        const cardsHtml = g.items.map(({ rec, m }) => {
-          const isNegative = (rec.unitPrice < 0) || (m.effectiveTwd < 0);
-          const hasSummary = (m.jpySummary !== null) || (m.twdSummary !== null);
-
-          return `
-            <div class="p-3.5 rounded-xl border ${hasSummary ? 'border-kumamoto/40 bg-kumamoto-light/20' : 'border-borderJp bg-white'} hover:border-indigoJp/40 transition">
-              <div class="flex items-start justify-between gap-2">
-                <div class="space-y-1 min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${
-                      rec.type === 'pre' ? 'bg-indigoJp-light text-indigoJp' : 'bg-kumamoto-light text-kumamoto'
-                    }">${escapeHTML(rec.category)}</span>
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-washi border border-borderJp text-muted">${escapeHTML(rec.payment)}</span>
-                    <span class="text-[11px] text-muted tabular-nums">${escapeHTML(rec.date)}</span>
-                  </div>
-                  <div class="text-sm font-bold text-ink break-words">${escapeHTML(rec.item)}</div>
-                  <div class="text-xs text-muted tabular-nums">
-                    ${rec.type === 'local'
-                      ? `${formatJPY(m.jpyUnit)} × ${rec.qty}`
-                      : `${formatTWD(m.twdUnit)} × ${rec.qty}`
-                    }
-                  </div>
-                </div>
-
-                <!-- 右側金額顯示 -->
-                <div class="text-right shrink-0 tabular-nums">
-                  ${rec.type === 'local'
-                    ? `<div class="text-sm font-bold ${isNegative ? 'text-red-600' : 'text-ink'}">${formatJPY(m.jpySubtotal)}</div>
-                       <div class="text-xs font-medium ${isNegative ? 'text-red-600' : 'text-muted'}">≈ ${formatTWD(m.twdSubtotal)}</div>`
-                    : `<div class="text-sm font-bold ${isNegative ? 'text-red-600' : 'text-indigoJp'}">${formatTWD(m.twdSubtotal)}</div>`
-                  }
-                </div>
-              </div>
-
-              <!-- 收據小結徽章 (若有填寫) -->
-              ${hasSummary ? `
-                <div class="mt-2.5 pt-2 border-t border-dashed border-kumamoto/30 flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums">
-                  <span class="font-bold text-kumamoto flex items-center gap-1">
-                    <span>🧾</span>
-                    <span>收據小結對帳</span>
-                  </span>
-                  <div class="flex items-center gap-2 font-bold">
-                    ${m.jpySummary !== null ? `<span class="px-2 py-0.5 rounded bg-white border border-borderJp text-ink">日幣小結 ${formatJPY(m.jpySummary)}</span>` : ''}
-                    ${m.twdSummary !== null ? `<span class="px-2 py-0.5 rounded bg-kumamoto text-white">台幣小結 ${formatTWD(m.twdSummary)}</span>` : ''}
-                  </div>
-                </div>
-              ` : ''}
-
-              <!-- 操作按鈕 -->
-              <div class="mt-2.5 pt-2 border-t border-borderJp/60 flex justify-end gap-2">
-                <button type="button" onclick="startEditRecord('${rec.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-indigoJp bg-indigoJp-light/70 hover:bg-indigoJp-light transition">
-                  編輯
-                </button>
-                <button type="button" onclick="deleteRecord('${rec.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-red-700 bg-red-50 hover:bg-red-100 transition">
-                  刪除
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        return `
-          <div class="space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-washi border border-borderJp">
-              <span class="text-xs font-bold text-ink">${g.title}</span>
-              <div class="text-xs font-bold tabular-nums text-muted">
-                ${g.type === 'local' ? `<span class="text-ink mr-2">${formatJPY(g.groupJpySum)}</span>` : ''}
-                <span class="text-kumamoto">實計 ${formatTWD(g.groupTwdSum)}</span>
-              </div>
-            </div>
-            <div class="space-y-2.5">${cardsHtml}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderTableView(filtered) {
-      const tbody = document.getElementById('table-body');
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="12" class="py-8 text-center text-muted">尚無符合條件的記帳資料</td>
-          </tr>
-        `;
-        return;
-      }
-
-      let hasRenderedDivider = false;
-      const hasPreRecords = filtered.some(r => r.type === 'pre');
-
-      tbody.innerHTML = filtered.map(rec => {
-        const m = computeRecordMetrics(rec);
-        let dividerRow = '';
-
-        // 比照原圖紫色虛線分隔「行前支出」與「日本當地支出」
-        if (hasPreRecords && rec.type === 'local' && !hasRenderedDivider) {
-          hasRenderedDivider = true;
-          dividerRow = `
-            <tr>
-              <td colspan="12" class="p-0 border-t-2 border-dashed border-indigoJp bg-indigoJp-light/40 text-[10px] font-bold text-indigoJp px-3 py-1">
-                ▼ 以下為日本當地支出（JPY 自動依匯率 ${state.rate} 換算台幣）
-              </td>
-            </tr>
-          `;
-        }
-
-        const negClass = (val) => (val !== null && val < 0 ? 'text-red-600 font-bold' : '');
-
-        return `
-          ${dividerRow}
-          <tr class="hover:bg-washi/80 transition">
-            <td class="py-2 px-3 border-r border-borderJp">${escapeHTML(rec.date)}</td>
-            <td class="py-2 px-3 border-r border-borderJp">${escapeHTML(rec.payment)}</td>
-            <td class="py-2 px-3 border-r border-borderJp">${escapeHTML(rec.category)}</td>
-            <td class="py-2 px-3 border-r border-borderJp font-medium text-ink">${escapeHTML(rec.item)}</td>
-            <td class="py-2 px-3 border-r border-borderJp text-right">${rec.qty}</td>
-            <td class="py-2 px-3 border-r border-borderJp text-right ${negClass(m.jpyUnit)}">${formatJPY(m.jpyUnit)}</td>
-            <td class="py-2 px-3 border-r border-borderJp text-right ${negClass(m.jpySubtotal)}">${formatJPY(m.jpySubtotal)}</td>
-            <td class="py-2 px-3 border-r border-borderJp text-right font-bold bg-washi/50 ${negClass(m.jpySummary)}">${formatJPY(m.jpySummary)}</td>
-            <td class="py-2 px-3 border-r border-borderJp text-right ${negClass(m.twdUnit)}">${formatTWD(m.twdUnit)}</td>
-            <td class="py-2 px-3 border-r border-borderJp text-right ${negClass(m.twdSubtotal)}">${formatTWD(m.twdSubtotal)}</td>
-            <td class="py-2 px-3 border-r border-borderJp text-right font-bold text-kumamoto bg-kumamoto-light/30 ${negClass(m.twdSummary)}">${formatTWD(m.twdSummary)}</td>
-            <td class="py-2 px-3 text-center">
-              <button type="button" onclick="startEditRecord('${rec.id}')" class="text-indigoJp hover:underline mr-2 font-medium">改</button>
-              <button type="button" onclick="deleteRecord('${rec.id}')" class="text-red-600 hover:underline font-medium">刪</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function renderStatsTab() {
-      const catListEl = document.getElementById('category-stats-list');
-      const payListEl = document.getElementById('payment-stats-list');
-
-      let totalEffectiveTwd = 0;
-      const catMap = {};
-      const payMap = {};
-
-      state.records.forEach(rec => {
-        const m = computeRecordMetrics(rec);
-        totalEffectiveTwd += m.effectiveTwd;
-
-        if (!catMap[rec.category]) catMap[rec.category] = { jpy: 0, twd: 0, count: 0 };
-        catMap[rec.category].jpy += (m.jpySubtotal || 0);
-        catMap[rec.category].twd += m.effectiveTwd;
-        catMap[rec.category].count += 1;
-
-        if (!payMap[rec.payment]) payMap[rec.payment] = { jpy: 0, twd: 0, count: 0 };
-        payMap[rec.payment].jpy += (m.jpySubtotal || 0);
-        payMap[rec.payment].twd += m.effectiveTwd;
-        payMap[rec.payment].count += 1;
-      });
-
-      document.getElementById('stats-total-label').textContent = `總計 ${formatTWD(totalEffectiveTwd)}`;
-
-      const renderBreakdown = (mapObj, barColorClass) => {
-        const entries = Object.entries(mapObj).sort((a, b) => b[1].twd - a[1].twd);
-        if (entries.length === 0) {
-          return `<p class="text-xs text-muted text-center py-6">尚無統計資料，新增消費後將自動顯示分析圖表。</p>`;
-        }
-        return entries.map(([name, data]) => {
-          const pct = totalEffectiveTwd > 0 ? Math.max(0, Math.round((data.twd / totalEffectiveTwd) * 1000) / 10) : 0;
-          return `
-            <div class="space-y-1.5">
-              <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
-                <div class="font-bold text-ink">
-                  ${escapeHTML(name)}
-                  <span class="text-[11px] font-normal text-muted ml-1">(${data.count} 筆)</span>
-                </div>
-                <div class="tabular-nums text-right">
-                  ${data.jpy !== 0 ? `<span class="text-muted mr-2">${formatJPY(data.jpy)}</span>` : ''}
-                  <span class="font-bold text-ink">${formatTWD(data.twd)}</span>
-                  <span class="text-[11px] font-bold text-kumamoto ml-1.5">${pct}%</span>
-                </div>
-              </div>
-              <div class="w-full h-2.5 bg-washi rounded-full overflow-hidden border border-borderJp/60">
-                <div class="h-full ${barColorClass} rounded-full transition-all duration-500" style="width: ${Math.min(100, pct)}%"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      };
-
-      catListEl.innerHTML = renderBreakdown(catMap, 'bg-kumamoto');
-      payListEl.innerHTML = renderBreakdown(payMap, 'bg-indigoJp');
-    }
-
-    function renderAll() {
-      renderDashboard();
-      const filtered = getFilteredRecords();
-      document.getElementById('record-count-badge').textContent = `${filtered.length} 筆`;
-      renderCardView(filtered);
-      renderTableView(filtered);
-      renderStatsTab();
-    }
-
-    // --- 分頁與檢視切換事件 ---
-    function switchTab(tabName) {
-      ['record', 'stats', 'export'].forEach(t => {
-        const sec = document.getElementById(`tab-${t}`);
-        if (t === tabName) {
-          sec.classList.remove('hidden');
-        } else {
-          sec.classList.add('hidden');
-        }
-      });
-
-      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        const active = btn.dataset.tab === tabName;
-        btn.className = `nav-tab-btn flex flex-col items-center justify-center gap-0.5 transition ${
-          active ? 'text-kumamoto font-bold' : 'text-muted font-medium hover:text-ink'
-        }`;
-      });
-    }
-
-    function initNavigationAndFilters() {
-      // 底部導覽切換
-      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+      // 底部 3 分頁切換
+      document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // 卡片 / 11 欄表格切換
-      document.querySelectorAll('.view-mode-btn').forEach(btn => {
+      // 檢視模式切換 (手機卡片 vs 11 欄完整表格)
+      document.querySelectorAll('[data-viewmode]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.viewMode = btn.dataset.view;
-          document.querySelectorAll('.view-mode-btn').forEach(b => {
-            const active = b.dataset.view === state.viewMode;
-            b.className = `view-mode-btn px-3 py-1.5 rounded-lg text-xs transition ${
-              active ? 'font-bold bg-white text-ink shadow-xs' : 'font-medium text-muted hover:text-ink'
-            }`;
+          app.ledgerView = btn.dataset.viewmode;
+          document.querySelectorAll('[data-viewmode]').forEach(b => {
+            b.classList.toggle('active', b.dataset.viewmode === app.ledgerView);
           });
-          document.getElementById('view-card-container').classList.toggle('hidden', state.viewMode !== 'card');
-          document.getElementById('view-table-container').classList.toggle('hidden', state.viewMode !== 'table');
+          document.getElementById('ledger-cards-view').classList.toggle('hidden', app.ledgerView !== 'cards');
+          document.getElementById('ledger-table-view').classList.toggle('hidden', app.ledgerView !== 'table');
         });
       });
 
       // 篩選器事件
-      document.querySelectorAll('.scope-btn').forEach(btn => {
+      document.getElementById('filter-date').addEventListener('change', (e) => {
+        app.filterDate = e.target.value;
+        renderLedger();
+      });
+      document.getElementById('filter-payer').addEventListener('change', (e) => {
+        app.filterPayer = e.target.value;
+        renderLedger();
+      });
+      document.getElementById('filter-category').addEventListener('change', (e) => {
+        app.filterCategory = e.target.value;
+        renderLedger();
+      });
+
+      // 結算模式切換 (個人 5 人 vs 合併家庭)
+      document.querySelectorAll('[data-settlemode]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.filterScope = btn.dataset.scope;
-          document.querySelectorAll('.scope-btn').forEach(b => {
-            const active = b.dataset.scope === state.filterScope;
-            b.className = `scope-btn flex-1 py-1.5 rounded-lg text-xs transition ${
-              active ? 'font-bold bg-indigoJp text-white' : 'font-medium text-muted hover:text-ink'
-            }`;
+          app.settleMode = btn.dataset.settlemode;
+          document.querySelectorAll('[data-settlemode]').forEach(b => {
+            b.classList.toggle('active', b.dataset.settlemode === app.settleMode);
           });
-          renderAll();
+          renderSettlement();
         });
       });
 
-      document.getElementById('filter-category').addEventListener('change', (e) => {
-        state.filterCategory = e.target.value;
-        renderAll();
-      });
+      // 一鍵複製 LINE 結算明細
+      document.getElementById('btn-copy-line').addEventListener('click', copyLineSettlement);
 
-      document.getElementById('filter-payment').addEventListener('change', (e) => {
-        state.filterPayment = e.target.value;
-        renderAll();
-      });
-
-      document.getElementById('filter-search').addEventListener('input', (e) => {
-        state.filterSearch = e.target.value.trim();
-        renderAll();
-      });
-    }
-
-    // --- 匯出 CSV / JSON 與範例管理 ---
-    function exportCSV() {
-      if (state.records.length === 0) {
-        showToast('目前沒有資料可匯出', '⚠️');
-        return;
-      }
-
-      const headers = [
-        '日期',
-        '付款方式',
-        '類別',
-        '項目',
-        '數量',
-        '日幣單價',
-        '日幣小計',
-        '日幣小結',
-        '台幣單價',
-        '台幣小計',
-        '台幣小結'
-      ];
-
-      const sorted = getSortedRecords(state.records);
-      const rows = sorted.map(rec => {
-        const m = computeRecordMetrics(rec);
-        return [
-          rec.date,
-          rec.payment,
-          rec.category,
-          rec.item,
-          rec.qty,
-          m.jpyUnit !== null ? m.jpyUnit : '',
-          m.jpySubtotal !== null ? m.jpySubtotal : '',
-          m.jpySummary !== null ? m.jpySummary : '',
-          m.twdUnit,
-          m.twdSubtotal,
-          m.twdSummary !== null ? m.twdSummary : ''
-        ].map(field => `"${String(field).replace(/"/g, '""')}"`).join(',');
-      });
-
-      // 加入 UTF-8 BOM (\uFEFF) 確保 Excel 開啟繁體中文不亂碼
-      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const dateStr = getTodayISO().replace(/-/g, '');
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `熊本旅遊記帳_${dateStr}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('已下載 CSV 報表', '📥');
-    }
-
-    function exportJSON() {
-      const payload = {
-        app: 'KumamotoExpenseTracker',
-        exportedAt: new Date().toISOString(),
-        rate: state.rate,
-        records: state.records
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const dateStr = getTodayISO().replace(/-/g, '');
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `熊本旅遊記帳備份_${dateStr}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('已匯出 JSON 備份檔', '📤');
-    }
-
-    function importJSON(file) {
-      const reader = new FileReader();
-      reader.onload = async (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          const importedRecords = Array.isArray(parsed) ? parsed : parsed.records;
-          if (!Array.isArray(importedRecords)) {
-            throw new Error('格式不符');
-          }
-          const ok = await showConfirm(
-            '匯入備份資料',
-            `偵測到 ${importedRecords.length} 筆紀錄，確定要覆蓋目前的記帳資料嗎？`
-          );
-          if (!ok) return;
-
-          state.records = importedRecords;
-          if (parsed.rate && !isNaN(parseFloat(parsed.rate))) {
-            state.rate = parseFloat(parsed.rate);
-            document.getElementById('rate-input').value = state.rate;
-          }
-          saveToStorage();
-          renderAll();
-          switchTab('record');
-          showToast(`成功匯入 ${importedRecords.length} 筆紀錄`);
-        } catch (err) {
-          showToast('JSON 檔案格式錯誤，無法匯入', '⚠️');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    async function loadSampleData() {
-      if (state.records.length > 0) {
-        const ok = await showConfirm('載入範例資料', '這將新增 3 筆熊本行程範例紀錄至現有清單中，確定繼續嗎？');
-        if (!ok) return;
-      }
-      const y = new Date().getFullYear();
-      const samples = [
-        {
-          id: `sample_${Date.now()}_1`,
-          type: 'pre',
-          date: `${y}-01-15`,
-          payment: '刷卡 - 台幣',
-          category: '機票',
-          item: '星宇航空 台北-熊本來回機票',
-          qty: 2,
-          unitPrice: 12800,
-          jpySummary: null,
-          twdSummary: 25600,
-          updatedAt: Date.now() - 3000
-        },
-        {
-          id: `sample_${Date.now()}_2`,
-          type: 'local',
-          date: `${y}-01-31`,
-          payment: '刷卡 - 日幣',
-          category: '吃喝',
-          item: '勝烈亭 新市街本店 厚切豬排定食',
-          qty: 2,
-          unitPrice: 2450,
-          jpySummary: null,
-          twdSummary: null,
-          updatedAt: Date.now() - 2000
-        },
-        {
-          id: `sample_${Date.now()}_3`,
-          type: 'local',
-          date: `${y}-01-31`,
-          payment: '刷卡 - 日幣',
-          category: '藥妝/日用品',
-          item: '大國藥妝 下通店（含退稅折抵後實付小結）',
-          qty: 1,
-          unitPrice: 8650,
-          jpySummary: 8650,
-          twdSummary: 1885,
-          updatedAt: Date.now() - 1000
-        }
-      ];
-
-      state.records.push(...samples);
-      saveToStorage();
-      renderAll();
-      switchTab('record');
-      showToast('已載入 3 筆熊本範例資料', '✨');
-    }
-
-    async function clearAllData() {
-      const ok = await showConfirm(
-        '清空所有資料',
-        '確定要刪除所有記帳資料嗎？建議先匯出 CSV 或 JSON 備份，清空後將無法復原！'
-      );
-      if (!ok) return;
-
-      state.records = [];
-      saveToStorage();
-      resetFormToCreateMode();
-      renderAll();
-      showToast('已清空所有記帳資料', '🗑️');
-    }
-
-    function initExportEvents() {
+      // 成員管理與備份按鈕
+      document.getElementById('btn-add-member').addEventListener('click', addMember);
+      document.getElementById('btn-reset-roster').addEventListener('click', resetDefaultRoster);
       document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
       document.getElementById('btn-export-json').addEventListener('click', exportJSON);
       document.getElementById('input-import-json').addEventListener('change', (e) => {
@@ -1655,17 +1661,908 @@
           e.target.value = '';
         }
       });
-      document.getElementById('btn-load-sample').addEventListener('click', loadSampleData);
-      document.getElementById('btn-clear-all').addEventListener('click', clearAllData);
+      document.getElementById('btn-clear-all').addEventListener('click', clearAllRecords);
     }
 
-    // --- 啟動應用程式 ---
+    function selectPayment(pmLabel) {
+      app.payment = pmLabel;
+      const found = PAYMENT_METHODS.find(p => p.label === pmLabel);
+      app.currency = (found && found.currency === 'TWD') ? 'TWD' : 'JPY';
+
+      document.querySelectorAll('[data-pm]').forEach(btn => {
+        btn.className = `chip ${btn.dataset.pm === pmLabel ? 'active-navy' : ''}`;
+      });
+
+      document.getElementById('price-label').textContent = app.currency === 'TWD' ? '台幣單價 (NT$)' : '日幣單價 (¥)';
+      document.getElementById('wrap-jpy-summary').classList.toggle('hidden', app.currency === 'TWD');
+      if (app.currency === 'TWD') {
+        document.getElementById('input-jpy-summary').value = '';
+      }
+
+      updateLiveCalc();
+    }
+
+    function selectCategory(cat) {
+      app.category = cat;
+      document.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.className = `chip ${btn.dataset.cat === cat ? 'active-amber' : ''}`;
+      });
+    }
+
+    function setSplitMode(mode) {
+      app.splitMode = mode;
+      document.querySelectorAll('[data-splitmode]').forEach(btn => {
+        btn.className = `seg-btn ${btn.dataset.splitmode === mode ? 'active' : ''}`;
+      });
+      document.getElementById('split-box-equal').classList.toggle('hidden', mode !== 'equal');
+      document.getElementById('split-box-exact').classList.toggle('hidden', mode !== 'exact');
+      renderSplitControls();
+    }
+
+    function getFormBaseTotal() {
+      const qty = Number(document.getElementById('input-qty').value) || 0;
+      const price = Number(document.getElementById('input-price').value) || 0;
+      if (app.currency === 'JPY') {
+        const jpySum = document.getElementById('input-jpy-summary').value;
+        return jpySum !== '' ? Number(jpySum) : qty * price;
+      } else {
+        const twdSum = document.getElementById('input-twd-summary').value;
+        return twdSum !== '' ? Number(twdSum) : Math.round(qty * price);
+      }
+    }
+
+    function updateLiveCalc() {
+      const qty = Number(document.getElementById('input-qty').value) || 0;
+      const price = Number(document.getElementById('input-price').value) || 0;
+      const jpySumVal = document.getElementById('input-jpy-summary').value;
+      const twdSumVal = document.getElementById('input-twd-summary').value;
+
+      if (app.currency === 'TWD') {
+        const sub = Math.round(qty * price);
+        const eff = twdSumVal !== '' ? Number(twdSumVal) : sub;
+        document.getElementById('live-jpy-sub').textContent = '日幣小計：- (台幣支出)';
+        document.getElementById('live-twd-sub').textContent = `台幣：${fmtTWD(eff)}`;
+      } else {
+        const jpySub = qty * price;
+        const jpyEff = jpySumVal !== '' ? Number(jpySumVal) : jpySub;
+        const twdEff = twdSumVal !== '' ? Number(twdSumVal) : Math.round(jpyEff * app.rate);
+        document.getElementById('live-jpy-sub').textContent = `日幣小計：${fmtJPY(jpySub)}`;
+        document.getElementById('live-twd-sub').textContent = `台幣：${fmtTWD(twdEff)}`;
+      }
+      renderSplitControls();
+    }
+
+    // 渲染付款人與分攤設定面板
+    function renderSplitControls() {
+      // 1. 付款人 (誰先代墊) 單選按鈕
+      const payerBox = document.getElementById('payer-chips');
+      payerBox.innerHTML = app.members.map(name => `
+        <button type="button" class="chip ${name === app.payer ? 'active-navy' : ''}" data-payer="${esc(name)}">
+          ${esc(name)}
+        </button>
+      `).join('');
+      payerBox.querySelectorAll('[data-payer]').forEach(btn => {
+        btn.onclick = () => {
+          app.payer = btn.dataset.payer;
+          renderSplitControls();
+        };
+      });
+
+      const baseTotal = getFormBaseTotal();
+      const badge = document.getElementById('split-summary-badge');
+
+      // 2. 均分模式
+      if (app.splitMode === 'equal') {
+        const count = app.equalSelected.length || 1;
+        const perRaw = baseTotal / count;
+        const perTwd = app.currency === 'JPY' ? Math.round(perRaw * app.rate) : Math.round(perRaw);
+
+        if (app.equalSelected.length === 1 && app.equalSelected[0] === app.payer) {
+          badge.textContent = `僅 ${app.payer} 自付`;
+        } else if (app.equalSelected.length === app.members.length) {
+          badge.textContent = `全員 ${count} 人均分`;
+        } else {
+          badge.textContent = `已選 ${count} 人均分`;
+        }
+
+        const grid = document.getElementById('equal-members-grid');
+        grid.innerHTML = app.members.map(name => {
+          const sel = app.equalSelected.includes(name);
+          const shareLabel = sel
+            ? (app.currency === 'JPY' ? `${fmtJPY(perRaw)} (≈${fmtTWD(perTwd)})` : fmtTWD(perTwd))
+            : '不分攤';
+          return `
+            <button type="button" class="member-split-chip ${sel ? 'selected' : ''}" data-eqname="${esc(name)}">
+              <span class="m-name">${sel ? '✓ ' : ''}${esc(name)}</span>
+              <span class="m-sub tabular-nums">${shareLabel}</span>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-eqname]').forEach(btn => {
+          btn.onclick = () => {
+            const name = btn.dataset.eqname;
+            if (app.equalSelected.includes(name)) {
+              if (app.equalSelected.length > 1) {
+                app.equalSelected = app.equalSelected.filter(x => x !== name);
+              } else {
+                toast('至少需保留 1 位分攤成員');
+              }
+            } else {
+              app.equalSelected.push(name);
+            }
+            renderSplitControls();
+          };
+        });
+      }
+
+      // 3. 自訂金額模式
+      if (app.splitMode === 'exact') {
+        badge.textContent = '各自指定金額';
+        let allocated = 0;
+        app.members.forEach(m => { allocated += Number(app.exactAmounts[m]) || 0; });
+        const rem = Math.round((baseTotal - allocated) * 10) / 10;
+        const remEl = document.getElementById('exact-remaining-text');
+        const fmtFn = app.currency === 'JPY' ? fmtJPY : fmtTWD;
+        remEl.textContent = rem === 0
+          ? '✓ 金額已全數分配完成'
+          : `尚餘未分配：${fmtFn(rem)}`;
+        remEl.className = `font-bold tabular-nums ${rem === 0 ? 'text-emerald' : 'text-rose'}`;
+
+        const list = document.getElementById('exact-members-list');
+        list.innerHTML = app.members.map(name => {
+          const val = app.exactAmounts[name] !== undefined && app.exactAmounts[name] !== '' ? app.exactAmounts[name] : '';
+          return `
+            <div class="exact-row">
+              <span class="text-sm font-bold">${esc(name)}</span>
+              <input
+                type="number"
+                step="any"
+                class="exact-input tabular-nums"
+                data-exactname="${esc(name)}"
+                value="${val}"
+                placeholder="${app.currency === 'JPY' ? '¥ 0' : 'NT$ 0'}"
+              />
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-exactname]').forEach(inp => {
+          inp.oninput = (e) => {
+            app.exactAmounts[inp.dataset.exactname] = e.target.value === '' ? '' : Number(e.target.value);
+            let sum = 0;
+            app.members.forEach(m => { sum += Number(app.exactAmounts[m]) || 0; });
+            const r = Math.round((getFormBaseTotal() - sum) * 10) / 10;
+            remEl.textContent = r === 0 ? '✓ 金額已全數分配完成' : `尚餘未分配：${fmtFn(r)}`;
+            remEl.className = `font-bold tabular-nums ${r === 0 ? 'text-emerald' : 'text-rose'}`;
+          };
+        });
+      }
+    }
+
+    // --- 儲存與編輯消費紀錄 ---
+    function submitExpense(keepContext) {
+      const editId = document.getElementById('edit-id').value;
+      const date = document.getElementById('input-date').value || getTodayStr();
+      const item = document.getElementById('input-item').value.trim();
+      const qty = Number(document.getElementById('input-qty').value) || 1;
+      const unitPrice = Number(document.getElementById('input-price').value);
+      const jpySumRaw = document.getElementById('input-jpy-summary').value.trim();
+      const twdSumRaw = document.getElementById('input-twd-summary').value.trim();
+
+      if (!item || isNaN(unitPrice)) {
+        toast('⚠️ 請填寫項目名稱與單價');
+        return;
+      }
+
+      const cleanExact = {};
+      if (app.splitMode === 'exact') {
+        Object.entries(app.exactAmounts).forEach(([k, v]) => {
+          if (v !== '' && !isNaN(Number(v)) && Number(v) !== 0) {
+            cleanExact[k] = Number(v);
+          }
+        });
+        if (Object.keys(cleanExact).length === 0) {
+          toast('⚠️ 請至少為一位成員輸入自訂分攤金額');
+          return;
+        }
+      }
+
+      const record = {
+        id: editId || `exp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        currency: app.currency,
+        date,
+        payment: app.payment,
+        category: app.category,
+        item,
+        qty,
+        unitPrice,
+        jpySummary: app.currency === 'JPY' && jpySumRaw !== '' ? Number(jpySumRaw) : null,
+        twdSummary: twdSumRaw !== '' ? Number(twdSumRaw) : null,
+        payer: app.payer,
+        splitMode: app.splitMode,
+        equalSelected: [...app.equalSelected],
+        exactAmounts: cleanExact,
+        createdAt: Date.now()
+      };
+
+      if (editId) {
+        const idx = app.records.findIndex(r => r.id === editId);
+        if (idx !== -1) app.records[idx] = record;
+        cancelEditMode();
+        toast('✓ 已更新消費紀錄');
+      } else {
+        app.records.push(record);
+        document.getElementById('input-item').value = '';
+        document.getElementById('input-qty').value = '1';
+        document.getElementById('input-price').value = '';
+        document.getElementById('input-jpy-summary').value = '';
+        document.getElementById('input-twd-summary').value = '';
+        if (app.splitMode === 'exact') app.exactAmounts = {};
+        updateLiveCalc();
+        if (keepContext) {
+          document.getElementById('input-item').focus();
+          toast('🧾 已儲存！請繼續輸入同張收據下一項');
+        } else {
+          toast('✓ 已儲存此筆記帳');
+        }
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function editRecord(id) {
+      const rec = app.records.find(r => r.id === id);
+      if (!rec) return;
+
+      document.getElementById('edit-id').value = rec.id;
+      document.getElementById('form-mode-title').textContent = '編輯消費與分帳';
+      document.getElementById('btn-submit-label').textContent = '儲存修改';
+      document.getElementById('btn-cancel-edit').classList.remove('hidden');
+      document.getElementById('btn-save-continue').classList.add('hidden');
+
+      document.getElementById('input-date').value = rec.date;
+      selectPayment(rec.payment);
+      selectCategory(rec.category);
+      document.getElementById('input-item').value = rec.item;
+      document.getElementById('input-qty').value = rec.qty;
+      document.getElementById('input-price').value = rec.unitPrice;
+      document.getElementById('input-jpy-summary').value = rec.jpySummary ?? '';
+      document.getElementById('input-twd-summary').value = rec.twdSummary ?? '';
+
+      if (rec.jpySummary !== null || rec.twdSummary !== null) {
+        document.getElementById('reconcile-body').classList.remove('hidden');
+        document.getElementById('reconcile-arrow').textContent = '▲';
+      }
+
+      app.payer = rec.payer || app.members[0];
+      app.equalSelected = Array.isArray(rec.equalSelected) ? [...rec.equalSelected] : [...app.members];
+      app.exactAmounts = rec.exactAmounts ? { ...rec.exactAmounts } : {};
+      setSplitMode(rec.splitMode || 'equal');
+
+      updateLiveCalc();
+      switchTab('records');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEditMode() {
+      document.getElementById('edit-id').value = '';
+      document.getElementById('form-mode-title').textContent = '新增消費與分帳';
+      document.getElementById('btn-submit-label').textContent = '儲存此筆';
+      document.getElementById('btn-cancel-edit').classList.add('hidden');
+      document.getElementById('btn-save-continue').classList.remove('hidden');
+      document.getElementById('input-item').value = '';
+      document.getElementById('input-qty').value = '1';
+      document.getElementById('input-price').value = '';
+      document.getElementById('input-jpy-summary').value = '';
+      document.getElementById('input-twd-summary').value = '';
+      app.exactAmounts = {};
+      updateLiveCalc();
+    }
+
+    async function deleteRecord(id) {
+      const rec = app.records.find(r => r.id === id);
+      if (!rec) return;
+      const ok = await askConfirm('刪除消費紀錄', `確定要刪除「${rec.item}」嗎？`);
+      if (!ok) return;
+      app.records = app.records.filter(r => r.id !== id);
+      if (document.getElementById('edit-id').value === id) cancelEditMode();
+      saveState();
+      renderAll();
+      toast('🗑️ 已刪除該筆紀錄');
+    }
+
+    function describeSplit(rec) {
+      if (rec.splitMode === 'exact') {
+        const names = Object.keys(rec.exactAmounts || {});
+        return `自訂(${names.join('、')})`;
+      }
+      const list = rec.equalSelected || [];
+      if (list.length === 1) return `僅 ${list[0]} 自付`;
+      if (list.length === app.members.length) return `全員均分(${list.length}人)`;
+      return `均分(${list.join('、')})`;
+    }
+
+    // --- 渲染頂部 4 項 KPI ---
+    function renderKPIs() {
+      let preTwd = 0;       // 行前台幣合計 (台幣付款項目)
+      let localJpy = 0;     // 當地日幣合計
+      let localEstTwd = 0;  // 當地台幣估算合計 (依匯率估算)
+      let grandRealTwd = 0; // 全部台幣實付/小結總計
+
+      app.records.forEach(rec => {
+        const ev = evaluateRecord(rec);
+        if (ev.isTwd) {
+          preTwd += ev.effectiveTwd;
+        } else {
+          const jpyVal = ev.jpySummary !== null ? ev.jpySummary : (ev.jpySub || 0);
+          localJpy += jpyVal;
+          localEstTwd += Math.round(jpyVal * app.rate);
+        }
+        grandRealTwd += ev.effectiveTwd;
+      });
+
+      document.getElementById('kpi-pre-twd').textContent = fmtTWD(preTwd);
+      document.getElementById('kpi-local-jpy').textContent = fmtJPY(localJpy);
+      document.getElementById('kpi-local-twd').textContent = fmtTWD(localEstTwd);
+      document.getElementById('kpi-grand-twd').textContent = fmtTWD(grandRealTwd);
+    }
+
+    // --- 渲染消費明細清單與 11 欄完整表格 ---
+    function getSortedFilteredRecords() {
+      const sorted = [...app.records].sort((a, b) => {
+        const aTwd = isRecordTwdBase(a);
+        const bTwd = isRecordTwdBase(b);
+        if (aTwd !== bTwd) return aTwd ? -1 : 1;
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        return (a.createdAt || 0) - (b.createdAt || 0);
+      });
+
+      return sorted.filter(rec => {
+        if (app.filterDate !== 'all' && rec.date !== app.filterDate) return false;
+        if (app.filterPayer !== 'all' && rec.payer !== app.filterPayer) return false;
+        if (app.filterCategory !== 'all' && rec.category !== app.filterCategory) return false;
+        return true;
+      });
+    }
+
+    function updateFilterDropdowns() {
+      const dateSel = document.getElementById('filter-date');
+      const curDate = app.filterDate;
+      const uniqueDates = [...new Set(app.records.map(r => r.date))].sort();
+      dateSel.innerHTML = `
+        <option value="all">所有日期</option>
+        ${uniqueDates.map(d => `<option value="${d}">${d}</option>`).join('')}
+      `;
+      dateSel.value = [...dateSel.options].some(o => o.value === curDate) ? curDate : 'all';
+
+      const payerSel = document.getElementById('filter-payer');
+      const curPayer = app.filterPayer;
+      payerSel.innerHTML = `
+        <option value="all">所有付款人</option>
+        ${app.members.map(m => `<option value="${esc(m)}">付款：${esc(m)}</option>`).join('')}
+      `;
+      payerSel.value = [...payerSel.options].some(o => o.value === curPayer) ? curPayer : 'all';
+    }
+
+    function renderLedger() {
+      updateFilterDropdowns();
+      const list = getSortedFilteredRecords();
+      document.getElementById('ledger-count').textContent = `${list.length} 筆`;
+
+      // 1. 手機卡片檢視
+      const cardsEl = document.getElementById('ledger-cards-view');
+      if (list.length === 0) {
+        cardsEl.innerHTML = `
+          <div class="text-center text-muted text-sm" style="padding:28px 12px; background:#F8FAFC; border:1px dashed var(--border); border-radius:12px;">
+            尚無消費紀錄，請在上方表單輸入您的第一筆消費。
+          </div>
+        `;
+      } else {
+        cardsEl.innerHTML = list.map(rec => {
+          const ev = evaluateRecord(rec);
+          const hasSub = ev.jpySummary !== null || ev.twdSummary !== null;
+          return `
+            <div class="ledger-card ${hasSub ? 'has-summary' : ''}">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap gap-1 mb-1">
+                    <span class="badge ${ev.isTwd ? 'badge-navy' : 'badge-amber'}">${esc(rec.category)}</span>
+                    <span class="badge badge-gray">${esc(rec.payment)}</span>
+                    <span class="text-xs text-muted tabular-nums">${rec.date}</span>
+                  </div>
+                  <div class="text-sm font-bold">${esc(rec.item)}</div>
+                  <div class="text-xs text-muted tabular-nums mt-1">
+                    ${!ev.isTwd ? `${fmtJPY(ev.jpyUnit)} × ${rec.qty}` : `${fmtTWD(ev.twdUnit)} × ${rec.qty}`}
+                  </div>
+                </div>
+                <div class="text-right tabular-nums">
+                  ${!ev.isTwd
+                    ? `<div class="text-sm font-bold ${ev.jpySub < 0 ? 'text-rose' : ''}">${fmtJPY(ev.jpySub)}</div>
+                       <div class="text-xs text-muted">≈ ${fmtTWD(ev.twdSub)}</div>`
+                    : `<div class="text-sm font-bold text-navy">${fmtTWD(ev.twdSub)}</div>`
+                  }
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1-5 mt-2 pt-2" style="border-top:1px solid var(--border);">
+                <span class="badge badge-navy">💳 ${esc(rec.payer)}先付</span>
+                <span class="badge badge-emerald">⚖️ ${esc(describeSplit(rec))}</span>
+                ${hasSub ? `<span class="badge badge-amber">🧾 實付小結 ${fmtTWD(ev.effectiveTwd)}</span>` : ''}
+              </div>
+
+              <div class="flex justify-end gap-2 mt-2">
+                <button type="button" class="btn btn-outline btn-sm" onclick="editRecord('${rec.id}')">編輯</button>
+                <button type="button" class="btn btn-rose-outline btn-sm" onclick="deleteRecord('${rec.id}')">刪除</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. 11 欄完整表格檢視
+      const tbody = document.getElementById('ref-table-body');
+      const tfoot = document.getElementById('ref-table-foot');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="14" class="text-center text-muted" style="padding:24px;">尚無資料</td></tr>`;
+        tfoot.innerHTML = '';
+        return;
+      }
+
+      let hasTwd = list.some(r => isRecordTwdBase(r));
+      let divided = false;
+      let sumJpySub = 0;
+      let sumTwdSub = 0;
+      let sumEffectiveTwd = 0;
+
+      tbody.innerHTML = list.map(rec => {
+        const ev = evaluateRecord(rec);
+        if (ev.jpySub !== null) sumJpySub += ev.jpySub;
+        sumTwdSub += ev.twdSub;
+        sumEffectiveTwd += ev.effectiveTwd;
+
+        let divRow = '';
+        if (hasTwd && !ev.isTwd && !divided) {
+          divided = true;
+          divRow = `<tr class="divider-row"><td colspan="14">▼ 日本當地支出（JPY 依匯率 ${app.rate} 換算）</td></tr>`;
+        }
+
+        return `
+          ${divRow}
+          <tr>
+            <td>${esc(rec.date)}</td>
+            <td>${esc(rec.payment)}</td>
+            <td>${esc(rec.category)}</td>
+            <td class="font-bold">${esc(rec.item)}</td>
+            <td class="num">${rec.qty}</td>
+            <td class="num ${ev.jpyUnit < 0 ? 'text-rose font-bold' : ''}">${fmtJPY(ev.jpyUnit)}</td>
+            <td class="num ${ev.jpySub < 0 ? 'text-rose font-bold' : ''}">${fmtJPY(ev.jpySub)}</td>
+            <td class="num font-bold" style="background:#F8FAFC;">${fmtJPY(ev.jpySummary)}</td>
+            <td class="num ${ev.twdUnit < 0 ? 'text-rose font-bold' : ''}">${fmtTWD(ev.twdUnit)}</td>
+            <td class="num ${ev.twdSub < 0 ? 'text-rose font-bold' : ''}">${fmtTWD(ev.twdSub)}</td>
+            <td class="num font-bold text-amber" style="background:#FFFBEB;">${fmtTWD(ev.twdSummary)}</td>
+            <td><span class="badge badge-navy">${esc(rec.payer)}</span></td>
+            <td>${esc(describeSplit(rec))}</td>
+            <td style="text-align:center;">
+              <button type="button" class="btn btn-outline btn-sm" style="min-height:28px; padding:2px 8px;" onclick="editRecord('${rec.id}')">改</button>
+              <button type="button" class="btn btn-rose-outline btn-sm" style="min-height:28px; padding:2px 8px;" onclick="deleteRecord('${rec.id}')">刪</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="6">合計（共 ${list.length} 筆）</td>
+          <td class="num">${fmtJPY(sumJpySub)}</td>
+          <td class="num">-</td>
+          <td class="num">-</td>
+          <td class="num">${fmtTWD(sumTwdSub)}</td>
+          <td class="num text-amber">${fmtTWD(sumEffectiveTwd)}</td>
+          <td colspan="3">全部實付/小結總計</td>
+        </tr>
+      `;
+    }
+
+    // --- 分帳與結算引擎 (個人 5 人 vs 合併家庭 Ann+Jash / Pie+Wei / 奶奶) ---
+    function mapToFamilyGroup(memberName) {
+      if (memberName === 'Ann' || memberName === 'Jash') return 'Ann + Jash';
+      if (memberName === 'Pie' || memberName === 'Wei') return 'Pie + Wei';
+      return memberName; // 奶奶或其他新增成員維持獨立
+    }
+
+    function renderSettlement() {
+      const transfersEl = document.getElementById('settlement-transfers-list');
+      const balancesEl = document.getElementById('settlement-balances-list');
+
+      if (app.records.length === 0) {
+        transfersEl.innerHTML = `<p class="text-xs text-muted text-center" style="padding:16px 0;">尚無消費紀錄，新增記帳後將自動計算分帳結果與轉帳路徑。</p>`;
+        balancesEl.innerHTML = '';
+        app.lastLineSummaryText = '目前尚無熊本旅遊記帳資料。';
+        return;
+      }
+
+      const isFamily = app.settleMode === 'family';
+      const accounts = new Map();
+
+      function ensureAccount(key, subLabel) {
+        if (!accounts.has(key)) {
+          accounts.set(key, {
+            label: key,
+            subLabel,
+            paidTwd: 0,
+            shareTwd: 0,
+            paidItems: [],
+            shareItems: []
+          });
+        }
+        return accounts.get(key);
+      }
+
+      // 依目前成員名單初始化結算帳戶
+      app.members.forEach(name => {
+        if (isFamily) {
+          const grp = mapToFamilyGroup(name);
+          const sub = grp === 'Ann + Jash' ? '包含 Ann、Jash' : (grp === 'Pie + Wei' ? '包含 Pie、Wei' : '個人帳戶');
+          ensureAccount(grp, sub);
+        } else {
+          ensureAccount(name, '個人結算帳戶');
+        }
+      });
+
+      // 累計代墊與應分攤
+      app.records.forEach(rec => {
+        const ev = evaluateRecord(rec);
+        const payerName = rec.payer || app.members[0];
+        const payerKey = isFamily ? mapToFamilyGroup(payerName) : payerName;
+        const pAcc = ensureAccount(payerKey, '');
+        pAcc.paidTwd += ev.effectiveTwd;
+        pAcc.paidItems.push({ date: rec.date, item: rec.item, who: payerName, amount: ev.effectiveTwd });
+
+        Object.entries(ev.sharesTwd).forEach(([mName, amt]) => {
+          const sKey = isFamily ? mapToFamilyGroup(mName) : mName;
+          const sAcc = ensureAccount(sKey, '');
+          sAcc.shareTwd += amt;
+          sAcc.shareItems.push({ date: rec.date, item: rec.item, who: mName, amount: amt });
+        });
+      });
+
+      const list = Array.from(accounts.values()).map(acc => ({
+        ...acc,
+        netTwd: Math.round(acc.paidTwd - acc.shareTwd),
+        netJpyApprox: Math.round((acc.paidTwd - acc.shareTwd) / app.rate)
+      }));
+
+      // 貪婪演算法計算最少轉帳筆數
+      const debtors = list.filter(a => a.netTwd < -1).map(a => ({ label: a.label, amt: Math.abs(a.netTwd) })).sort((a, b) => b.amt - a.amt);
+      const creditors = list.filter(a => a.netTwd > 1).map(a => ({ label: a.label, amt: a.netTwd })).sort((a, b) => b.amt - a.amt);
+
+      const transfers = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const d = debtors[i];
+        const c = creditors[j];
+        const tAmt = Math.min(d.amt, c.amt);
+        if (tAmt > 0) {
+          transfers.push({
+            from: d.label,
+            to: c.label,
+            twd: Math.round(tAmt),
+            jpyApprox: Math.round(tAmt / app.rate)
+          });
+        }
+        d.amt -= tAmt;
+        c.amt -= tAmt;
+        if (d.amt <= 1) i++;
+        if (c.amt <= 1) j++;
+      }
+
+      if (transfers.length === 0) {
+        transfersEl.innerHTML = `
+          <div style="background:var(--emerald-light); color:#065F46; padding:12px; border-radius:12px; font-size:13px; font-weight:700; text-align:center;">
+            🎉 目前大家收支完全平衡，無需互相轉帳！
+          </div>
+        `;
+      } else {
+        transfersEl.innerHTML = transfers.map(t => `
+          <div class="transfer-card tabular-nums">
+            <div class="text-sm font-bold">
+              <span class="text-rose">${esc(t.from)}</span>
+              <span style="margin:0 6px; color:var(--muted);">轉給 ➔</span>
+              <span class="text-emerald">${esc(t.to)}</span>
+            </div>
+            <div class="text-right">
+              <div class="text-base font-bold text-navy">${fmtTWD(t.twd)}</div>
+              <div class="text-xs text-muted">約 ${fmtJPY(t.jpyApprox)}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 渲染各成員/家庭收支明細總覽
+      balancesEl.innerHTML = list.map((acc, idx) => {
+        const isPos = acc.netTwd > 0;
+        const isNeg = acc.netTwd < 0;
+        const netText = isPos ? `應收 +${fmtTWD(acc.netTwd)}` : (isNeg ? `應付 ${fmtTWD(acc.netTwd)}` : '已結清 NT$0');
+        const netClass = isPos ? 'text-emerald' : (isNeg ? 'text-rose' : 'text-muted');
+        const jpyRef = acc.netJpyApprox >= 0 ? `+${fmtJPY(acc.netJpyApprox)}` : fmtJPY(acc.netJpyApprox);
+
+        return `
+          <div class="balance-row">
+            <div class="balance-header" onclick="toggleBalanceDetail(${idx})">
+              <div>
+                <div class="text-sm font-bold text-navy">${esc(acc.label)}</div>
+                <div class="text-xs text-muted">${esc(acc.subLabel)}</div>
+              </div>
+              <div class="text-right tabular-nums">
+                <div class="text-sm font-bold ${netClass}">${netText} <span class="text-xs font-bold text-muted">(約 ${jpyRef})</span></div>
+                <div class="text-xs text-muted">實際代墊 ${fmtTWD(acc.paidTwd)}｜應分攤 ${fmtTWD(acc.shareTwd)} ▼</div>
+              </div>
+            </div>
+            <div id="bal-detail-${idx}" class="balance-detail hidden tabular-nums">
+              <div class="font-bold text-navy mb-1">💳 實際代墊明細（共 ${acc.paidItems.length} 筆）：</div>
+              ${acc.paidItems.length === 0
+                ? '<div class="text-muted mb-2">無代墊項目</div>'
+                : `<ul style="margin:0 0 8px; padding-left:18px;">${acc.paidItems.map(p => `<li>${p.date} ${esc(p.item)}${isFamily ? ` (${esc(p.who)}付)` : ''}：<b>${fmtTWD(p.amount)}</b></li>`).join('')}</ul>`
+              }
+              <div class="font-bold text-amber mb-1">⚖️ 應分攤明細（共 ${acc.shareItems.length} 筆）：</div>
+              ${acc.shareItems.length === 0
+                ? '<div class="text-muted">無分攤項目</div>'
+                : `<ul style="margin:0; padding-left:18px;">${acc.shareItems.map(s => `<li>${s.date} ${esc(s.item)}${isFamily ? ` (${esc(s.who)})` : ''}：<b>${fmtTWD(s.amount)}</b></li>`).join('')}</ul>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 準備一鍵複製 LINE 結算明細文字
+      const totalTripTwd = list.reduce((s, a) => s + a.paidTwd, 0);
+      const modeTitle = isFamily ? '合併家庭結算' : '個人 5 人結算';
+      const lines = [
+        `🐻【熊本旅遊分帳結算表｜${modeTitle}】`,
+        `參考匯率：1 JPY = ${app.rate} TWD`,
+        `旅遊總花費：${fmtTWD(totalTripTwd)}`,
+        `--------------------`,
+        `📊 各成員收支彙整：`
+      ];
+      list.forEach(acc => {
+        const diff = acc.netTwd >= 0 ? `+${fmtTWD(acc.netTwd)} (應收)` : `${fmtTWD(acc.netTwd)} (應付)`;
+        lines.push(`• ${acc.label}：代墊 ${fmtTWD(acc.paidTwd)} / 應攤 ${fmtTWD(acc.shareTwd)} ➔ ${diff}`);
+      });
+      lines.push(`--------------------`);
+      lines.push(`💸 最少轉帳路徑建議：`);
+      if (transfers.length === 0) {
+        lines.push(`• 收支已平衡，無需轉帳！`);
+      } else {
+        transfers.forEach(t => {
+          lines.push(`• ${t.from} ➔ ${t.to}：${fmtTWD(t.twd)} (約 ${fmtJPY(t.jpyApprox)})`);
+        });
+      }
+      app.lastLineSummaryText = lines.join('\n');
+    }
+
+    function toggleBalanceDetail(idx) {
+      const el = document.getElementById(`bal-detail-${idx}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function copyLineSettlement() {
+      if (!app.lastLineSummaryText) return;
+      const ta = document.createElement('textarea');
+      ta.value = app.lastLineSummaryText;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        toast('📋 已複製 LINE 結算明細，可直接貼上群組！');
+      } catch (e) {
+        toast('⚠️ 複製失敗，請手動選取複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // --- 成員管理 (預設 Ann、Jash、Pie、Wei、奶奶) ---
+    function renderRosterEditor() {
+      const container = document.getElementById('roster-editor-list');
+      container.innerHTML = app.members.map((name, idx) => `
+        <div class="roster-row">
+          <span class="badge badge-navy tabular-nums">#${idx + 1}</span>
+          <span class="text-sm font-bold" style="flex:1;">${esc(name)}</span>
+          <button type="button" class="btn btn-rose-outline btn-sm" onclick="removeMember(${idx})">移除</button>
+        </div>
+      `).join('');
+    }
+
+    function addMember() {
+      const inp = document.getElementById('input-new-member');
+      const name = inp.value.trim();
+      if (!name) {
+        toast('⚠️ 請輸入成員姓名');
+        return;
+      }
+      if (app.members.includes(name)) {
+        toast('⚠️ 此成員名稱已存在');
+        return;
+      }
+      app.members.push(name);
+      app.equalSelected.push(name);
+      inp.value = '';
+      saveState();
+      renderAll();
+      toast(`＋ 已新增成員：${name}`);
+    }
+
+    async function removeMember(idx) {
+      if (app.members.length <= 1) {
+        toast('⚠️ 至少需保留一位成員');
+        return;
+      }
+      const target = app.members[idx];
+      const ok = await askConfirm('移除成員', `確定要從名單中移除「${target}」嗎？`);
+      if (!ok) return;
+
+      app.members.splice(idx, 1);
+      app.equalSelected = app.equalSelected.filter(n => n !== target);
+      if (app.equalSelected.length === 0) app.equalSelected = [app.members[0]];
+      if (app.payer === target) app.payer = app.members[0];
+
+      saveState();
+      renderAll();
+      toast(`🗑️ 已移除：${target}`);
+    }
+
+    async function resetDefaultRoster() {
+      const ok = await askConfirm('重設為預設 5 人', '確定要將付款與分帳成員重設為預設 5 人（Ann、Jash、Pie、Wei、奶奶）嗎？');
+      if (!ok) return;
+      app.members = [...DEFAULT_MEMBERS];
+      app.payer = 'Ann';
+      app.equalSelected = [...DEFAULT_MEMBERS];
+      saveState();
+      renderAll();
+      toast('✓ 已重設為預設 5 人（Ann、Jash、Pie、Wei、奶奶）');
+    }
+
+    // --- 匯出 Excel CSV 與 JSON 備份 ---
+    function exportCSV() {
+      if (app.records.length === 0) {
+        toast('⚠️ 目前沒有記帳資料可匯出');
+        return;
+      }
+
+      const headers = [
+        '日期', '付款方式', '類別', '項目', '數量',
+        '日幣單價', '日幣小計', '日幣小結',
+        '台幣單價', '台幣小計', '台幣小結',
+        '付款人', '分攤方式', '分攤明細'
+      ];
+
+      const sorted = getSortedFilteredRecords();
+      const rows = sorted.map(rec => {
+        const ev = evaluateRecord(rec);
+        const shareDetail = Object.entries(ev.sharesTwd)
+          .map(([mName, amt]) => `${mName}:NT$${amt}`)
+          .join(' / ');
+
+        return [
+          rec.date,
+          rec.payment,
+          rec.category,
+          rec.item,
+          rec.qty,
+          ev.jpyUnit !== null ? ev.jpyUnit : '',
+          ev.jpySub !== null ? ev.jpySub : '',
+          ev.jpySummary !== null ? ev.jpySummary : '',
+          ev.twdUnit,
+          ev.twdSub,
+          ev.twdSummary !== null ? ev.twdSummary : '',
+          rec.payer,
+          describeSplit(rec),
+          shareDetail
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+      });
+
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `熊本旅遊記帳與分帳_${getTodayStr().replace(/-/g, '')}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast('📥 已匯出 Excel CSV 報表');
+    }
+
+    function exportJSON() {
+      const data = {
+        app: 'Kumamoto2027ExpenseSplit',
+        exportedAt: new Date().toISOString(),
+        rate: app.rate,
+        members: app.members,
+        records: app.records
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `熊本記帳完整備份_${getTodayStr().replace(/-/g, '')}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast('📤 已匯出 JSON 備份檔');
+    }
+
+    function importJSON(file) {
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.records)) throw new Error('Invalid');
+          const ok = await askConfirm('匯入 JSON 還原', `確定要匯入 ${parsed.records.length} 筆紀錄並覆蓋目前資料嗎？`);
+          if (!ok) return;
+
+          app.records = parsed.records;
+          if (Array.isArray(parsed.members) && parsed.members.length > 0) {
+            app.members = parsed.members.filter(n => !LEGACY_CHILD_NAMES.includes(n));
+            if (app.members.length === 0) app.members = [...DEFAULT_MEMBERS];
+          }
+          if (parsed.rate) {
+            app.rate = parseFloat(parsed.rate);
+            document.getElementById('rate-input').value = app.rate;
+          }
+          app.payer = app.members[0];
+          app.equalSelected = [...app.members];
+          saveState();
+          renderAll();
+          switchTab('records');
+          toast(`✓ 成功匯入 ${app.records.length} 筆紀錄`);
+        } catch (err) {
+          toast('⚠️ JSON 檔案格式錯誤');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function clearAllRecords() {
+      const ok = await askConfirm('清空所有資料', '確定要刪除全部已儲存的記帳紀錄嗎？刪除後將無法復原。');
+      if (!ok) return;
+      app.records = [];
+      saveState();
+      cancelEditMode();
+      renderAll();
+      toast('🗑️ 已清空所有記帳資料');
+    }
+
+    // --- 導覽與全域更新 ---
+    function switchTab(tab) {
+      app.activeTab = tab;
+      ['records', 'settle', 'settings'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      if (tab === 'settle') renderSettlement();
+      if (tab === 'records') renderLedger();
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderSplitControls();
+      renderLedger();
+      renderSettlement();
+      renderRosterEditor();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
-      loadFromStorage();
-      initFormControls();
-      initNavigationAndFilters();
-      initExportEvents();
-      updateFormPreview();
+      loadState();
+      initControls();
+      updateLiveCalc();
       renderAll();
     });
   </script>
